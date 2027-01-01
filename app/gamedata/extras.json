@@ -1,0 +1,296 @@
+{
+  "_说明": "存档里其他内容的名称和数值。来源写在每一段的 _来源；更新方法见 docs/游戏更新指南.md",
+  "trophy_fish": {
+    "_来源": "https://hypixelskyblock.minecraft.wiki/w/Trophy_Fish 。[存档编号, 名称, 稀有度]，图标是 编号_BRONZE/SILVER/GOLD/DIAMOND",
+    "list": [
+      ["sulphur_skitter", "Sulphur Skitter", "common"],
+      ["obfuscated_fish_1", "Obfuscated 1", "common"],
+      ["steaming_hot_flounder", "Steaming-Hot Flounder", "common"],
+      ["gusher", "Gusher", "common"],
+      ["blobfish", "Blobfish", "common"],
+      ["obfuscated_fish_2", "Obfuscated 2", "uncommon"],
+      ["slugfish", "Slugfish", "uncommon"],
+      ["flyfish", "Flyfish", "uncommon"],
+      ["obfuscated_fish_3", "Obfuscated 3", "rare"],
+      ["lava_horse", "Lavahorse", "rare"],
+      ["mana_ray", "Mana Ray", "rare"],
+      ["volcanic_stonefish", "Volcanic Stonefish", "rare"],
+      ["vanille", "Vanille", "rare"],
+      ["skeleton_fish", "Skeleton Fish", "epic"],
+      ["moldfin", "Moldfin", "epic"],
+      ["soul_fish", "Soul Fish", "epic"],
+      ["karate_fish", "Karate Fish", "epic"],
+      ["golden_fish", "Golden Fish", "legendary"]
+    ]
+  },
+  "trophy_frogs": {
+    "_来源": "https://hypixelskyblock.minecraft.wiki/w/Trophy_Frogs 。物品编号的前半段；存档没有捕获次数，品质由 leveling.completed_tasks 的 TROPHY_编号_品质 得出",
+    "list": [
+      ["COMMON_FROG", "Common Frog"],
+      ["WETLANDS_FROG", "Wetlands Frog"],
+      ["BULLFROG", "Bullfrog"],
+      ["REALITY_HOPPER", "Reality Hopper"],
+      ["BLESSED_FROG", "Blessed Frog"],
+      ["CAVE_FROG", "Cave Frog"],
+      ["HIGHLANDS_FROG", "Highlands Frog"],
+      ["SEA_FROG", "Sea Frog"],
+      ["TREE_FROG", "Tree Frog"],
+      ["LEAP_FROG", "Leap Frog"],
+      ["EXPLODING_FROG", "Exploding Frog"],
+      ["PUDDLE_JUMPER", "Puddle Jumper"]
+    ]
+  },
+  "chips": {
+    "_来源": "https://hypixelskyblock.minecraft.wiki/w/Garden_Chips 。cost 是升到 2 到 20 级各需要的 Sowdust；caps 是每种稀有度的等级上限",
+    "cost": [100000, 200000, 300000, 400000, 550000, 700000, 850000, 1000000, 1150000, 1300000, 1450000, 1600000, 1750000, 1900000, 2050000, 2200000, 2350000, 2500000, 2650000],
+    "caps": [
+      ["rare", 10],
+      ["epic", 15],
+      ["legendary", 20]
+    ],
+    "list": [
+      ["cropshot", "Cropshot", "Farming Fortune"],
+      ["sowledge", "Sowledge", "Farming Wisdom"],
+      ["hypercharge", "Hypercharge", "临时 Farming Fortune 加成"],
+      ["overdrive", "Overdrive", "竞赛中的 Crop Fortune"],
+      ["quickdraw", "Quickdraw", "缩短访客冷却"],
+      ["mechamind", "Mechamind", "农具经验"],
+      ["vermin_vaporizer", "Vermin Vaporizer", "Bonus Pest Chance"],
+      ["synthesis", "Synthesis", "Crop Analyzer 的 Copper"],
+      ["evergreen", "Evergreen", "温室作物产量"],
+      ["rarefinder", "Rarefinder", "Overbloom"]
+    ]
+  },
+  "garden": {
+    "_来源": "NEU constants/garden.json",
+    "upgrades": {
+      "BETTER_ADVERTISING": ["访客到达速度", 6],
+      "MAX_OCCUPANCY": ["访客排队数量", 5],
+      "GROWTH_SPEED": ["温室生长速度", 9],
+      "YIELD": ["温室产量", 9],
+      "PLOT_LIMIT": ["温室地块", 2]
+    },
+    "composter": {"speed": "堆肥速度", "multi_drop": "额外掉落", "fuel_cap": "燃料上限", "organic_matter_cap": "有机物上限", "cost_reduction": "消耗减少"},
+    "crop_upgrade": [5, 10, 20, 50, 100, 500, 1000, 2000, 4000],
+    "composter_max": 25,
+    "visitors": 148,
+    "plots": 24,
+    "greenhouse_crops": 41
+  },
+  "journals": {
+    "_来源": "https://hypixelskyblock.minecraft.wiki/w/Journal",
+    "list": [
+      ["karylles_diary", "Karylle's Diary"],
+      ["the_study", "The Study"],
+      ["expedition_volume_1", "The Expedition: Volume 1"],
+      ["uncanny_remains", "Uncanny Remains"],
+      ["expedition_volume_2", "The Expedition: Volume 2"],
+      ["grim_adversity", "Grim Adversity"],
+      ["expedition_volume_3", "The Expedition: Volume 3"],
+      ["expedition_volume_4", "The Expedition: Volume 4"],
+      ["the_walls", "The Walls"],
+      ["the_eye", "The Eye"],
+      ["aftermath", "Aftermath"],
+      ["the_apprentice", "The Apprentice"],
+      ["the_follower", "The Follower"],
+      ["the_apprentice_2", "The Apprentice 2"],
+      ["the_apprentice_3", "The Apprentice 3"],
+      ["the_follower_2", "The Follower 2"],
+      ["murderer", "Murderer"],
+      ["the_follower_3", "The Follower 3"],
+      ["the_father", "The Father"],
+      ["the_watcher", "The Watcher"],
+      ["memories", "Memories"],
+      ["the_orb", "The Orb"],
+      ["necrons_dilemma", "Necron's Dilemma"],
+      ["until_we_meet_again", "Until We Meet Again"],
+      ["necrons_magic_scroll", "Necron's Magic Scroll"]
+    ]
+  },
+  "harp": {
+    "_来源": "https://hypixelskyblock.minecraft.wiki/w/Harp",
+    "list": [
+      ["hymn_joy", "Hymn to the Joy"],
+      ["frere_jacques", "Frère Jacques"],
+      ["amazing_grace", "Amazing Grace"],
+      ["brahms", "Brahms' Lullaby"],
+      ["happy_birthday", "Happy Birthday to You"],
+      ["greensleeves", "Greensleeves"],
+      ["jeopardy", "Geothermy?"],
+      ["minuet", "Minuet"],
+      ["joy_world", "Joy to the World"],
+      ["pure_imagination", "Godly Imagination"],
+      ["vie_en_rose", "La Vie en Rose"],
+      ["fire_and_flames", "Through the Campfire"],
+      ["pachelbel", "Pachelbel"]
+    ]
+  },
+  "experiments": {
+    "_来源": "https://hypixelskyblock.minecraft.wiki/w/Experiments 。stakes 是存档里每个编号对应的难度",
+    "games": {"simon": "Chronomatron", "numbers": "Ultrasequencer", "pairings": "Superpairs"},
+    "stakes": {"simon": {"0": "High", "1": "Grand", "2": "Supreme", "3": "Transcendent", "5": "Metaphysical"}, "numbers": {"1": "Supreme", "2": "Transcendent", "3": "Metaphysical"}, "pairings": {"0": "Beginner", "1": "High", "2": "Grand", "3": "Supreme", "4": "Transcendent", "5": "Metaphysical"}}
+  },
+  "personal_bank": {
+    "_来源": "https://hypixelskyblock.minecraft.wiki/w/Personal_Bank ，每一级的冷却时间",
+    "list": ["冷却 1 小时", "冷却 20 分钟", "冷却 5 分钟", "无冷却"]
+  },
+  "corpses": {
+    "_来源": "https://hypixelskyblock.minecraft.wiki/w/Frozen_Corpses 。[存档编号, 名称, 图标, 需要的钥匙, 钥匙编号]；里程碑在 sbxp.json 的 corpses",
+    "list": [
+      ["lapis", "Lapis", "LAPIS_ARMOR_HELMET", "无需钥匙", ""],
+      ["tungsten", "Tungsten", "MINERAL_HELMET", "Tungsten Key", "TUNGSTEN_KEY"],
+      ["umber", "Umber", "ARMOR_OF_YOG_HELMET", "Umber Key", "UMBER_KEY"],
+      ["vanguard", "Vanguard", "VANGUARD_HELMET", "Skeleton Key", "SKELETON_KEY"]
+    ]
+  },
+  "fossils": {
+    "_来源": "https://hypixelskyblock.minecraft.wiki/w/Fossil_Excavator 。[存档编号, 图标, 对应的宠物]",
+    "list": [
+      ["HELIX", "HELIX", "Ammonite"],
+      ["CLAW", "CLAW_FOSSIL", "Mole"],
+      ["WEBBED", "WEBBED_FOSSIL", "Penguin"],
+      ["UGLY", "UGLY_FOSSIL", "Goblin"],
+      ["TUSK", "TUSK_FOSSIL", "Mammoth"],
+      ["SPINE", "SPINE_FOSSIL", "Spinosaurus"],
+      ["FOOTPRINT", "FOOTPRINT_FOSSIL", "Tyrannosaurus"],
+      ["CLUBBED", "CLUBBED_FOSSIL", "Ankylosaurus"]
+    ]
+  },
+  "crystals": {
+    "_来源": "https://hypixelskyblock.minecraft.wiki/w/Crystal_Hollows ；前五种用来启动 Crystal Nucleus",
+    "nucleus": ["jade", "amber", "amethyst", "sapphire", "topaz"],
+    "others": ["jasper", "ruby", "opal", "aquamarine", "peridot", "onyx", "citrine"]
+  },
+  "factory": {
+    "_来源": "https://hypixelskyblock.minecraft.wiki/w/Chocolate_Factory 、NEU constants/hoppity.json",
+    "employees": [
+      ["rabbit_bro", "Rabbit Bro", 1],
+      ["rabbit_cousin", "Rabbit Cousin", 2],
+      ["rabbit_sis", "Rabbit Sis", 3],
+      ["rabbit_father", "Rabbit Daddy", 4],
+      ["rabbit_grandma", "Rabbit Granny", 5],
+      ["rabbit_uncle", "Rabbit Uncle", 6],
+      ["rabbit_dog", "Rabbit Dog", 7]
+    ],
+    "prestige": [0, 150000000, 1000000000, 4000000000, 10000000000, 30000000000],
+    "multiplier": [0, 0.1, 0.25, 0.5, 1.0, 1.5],
+    "storage": [500000000, 1200000000, 5000000000, 25000000000, 50000000000, 100000000000],
+    "employee_cap": [120, 140, 160, 180, 200, 220],
+    "upgrades": [
+      ["click_upgrades", "Hand-Baked Chocolate", 10],
+      ["rabbit_rarity_upgrades", "Rabbit Shrine", 20],
+      ["chocolate_multiplier_upgrades", "Coach Jackrabbit", 20],
+      ["time_tower.level", "Time Tower", 15],
+      ["rabbit_barn_capacity_level", "Rabbit Barn", 280]
+    ],
+    "milestones": [1000.0, 10000.0, 100000.0, 1000000.0, 2500000.0, 5000000.0, 10000000.0, 25000000.0, 50000000.0, 100000000.0, 250000000.0, 500000000.0, 1000000000.0, 2500000000.0, 5000000000.0, 10000000000.0, 25000000000.0, 50000000000.0, 100000000000.0, 150000000000.0, 200000000000.0, 300000000000.0, 400000000000.0, 500000000000.0, 600000000000.0, 700000000000.0, 800000000000.0],
+    "rabbit_values": {
+      "common": [1, 0.002],
+      "uncommon": [2, 0.003],
+      "rare": [4, 0.004],
+      "epic": [10, 0.005],
+      "legendary": [0, 0.02],
+      "mythic": [0, 0.0],
+      "divine": [0, 0.025]
+    },
+    "special_values": {
+      "dante": [50, 0.0],
+      "galaxy": [0, 0.05],
+      "zest_zephyr": [30, 0.03]
+    },
+    "rabbits": {
+      "common": ["aaron", "able", "acker", "albus", "alfie", "alice", "alley", "almond_amaretto", "alpha", "angus", "annabelle", "archie", "arnie", "audi", "augustus", "baby", "badger", "bagel", "baldwin", "baloo", "barney", "bartholomew", "basket", "baxter", "bayou", "beatrice", "bertha", "bibsy", "billy", "bindi", "binky", "blake", "bob", "bramble", "breeze", "brian", "brie", "bronson", "brooks", "bruce", "bruno", "bud", "bugster", "bugsy", "buttercream_blossom", "cadet", "callie", "carrot", "cave", "chase", "chasm", "chester", "chip", "chomper", "chompsky", "claude", "cobble", "cocoa_comet", "collin", "copper", "cottontail", "cricket", "croak", "crush", "cuddles", "cupcake", "daisy", "delboy", "delilah", "demi", "digger", "duchess", "dulce_drizzle", "dusty", "ellie", "ember", "emerson", "emma", "espresso_eclair", "eta", "fergie", "fievel", "fluffy", "francine", "frank", "frankie", "fudge", "fuzzy", "george", "ginger", "ginny", "gizmo", "glacier", "gloria", "gouda", "gracie", "granite", "guinness", "gunther", "hadley", "harland", "harley", "haybale", "hazel", "hefner", "heidie", "herbie", "hershey", "hondo", "hopper", "hopscotch", "hubby", "huck", "hugo", "humphrey", "hunter", "iggy", "indie", "jacqueline", "jade", "jake", "james", "jammer", "jasmine", "jazmin", "jeffery", "jerry", "joey", "jonah", "josephine", "kronk", "lazy", "lenny", "lily", "lone_ranger", "lotte", "louie", "mandy", "marlow", "marshall", "maui", "max", "mickey", "miles", "milly", "mimi", "mistral", "mite", "mochi", "molly", "mona", "moody", "mookie", "mopsy", "morris", "morty", "motfer", "natalie", "ned", "nibbles", "niko", "niza", "nu", "nutmeg", "oletta", "oliver", "olivette", "olivier", "ollie", "onion", "paddy", "palm", "patch", "pebbles", "penny", "peon", "peony", "petunia", "pickles", "picky", "pinky", "poppy", "porter", "potato", "quentin", "razzie", "reginald", "remi", "ressie", "ricky", "riley", "rogue", "rolf", "root", "rosco", "ross", "rowdy", "ruben", "rupert", "ryder", "sandy", "sassy", "scooter", "scotch", "scout", "scuba", "seashell", "selene", "skippe", "smokey", "sniffles", "snoppy", "snuffy", "soon", "sophie", "sorbet", "speedy", "spencer", "splash", "spot", "stanley", "stinky", "striker", "stuart", "subway", "suri", "tagalong", "tan", "tau", "teddy", "thalai", "theo", "theodore", "thumper", "ticky", "timber", "tobi", "twigy", "webb", "william", "winston", "woody", "zack", "zea"],
+      "uncommon": ["abi", "abigail", "alexa", "alexander", "alpaca", "amazon", "anchor", "arachno", "ashes", "asterix", "attila", "average", "azure", "bambam", "bandit", "barcode", "benji", "beta", "bilbo", "blossom", "blueberry", "brick", "brutus", "bubbles", "buckwheat", "buffalo", "bugs", "bumper", "buster", "butters", "candi", "canyon", "carter", "casper", "cassidy", "charmin", "chewy", "chilli", "chubby", "cloudy", "clover", "cookie", "cooper", "cotton", "cotton_puff", "cottonball", "dalton", "dandelion", "darla", "dash", "demarcus", "demetrious", "destiny", "domino", "donkey", "eastwood", "ella", "ender", "figgy", "fitch", "flip_flop", "forrest", "fudge_fountain", "gadget", "gee_gee", "ginger_glaze", "goofy", "graffiti", "grog", "halmenrog", "harmony", "honey_hazelnut", "hop_a_long", "icefur", "icing_ivy", "inferno", "irena", "jasmine_jello", "jazz", "jelly_bean", "kobi", "lagoon", "leopold", "lotus", "lulu", "marigold", "maybelline", "mediocrity", "melon", "milo", "mocktail", "modest", "morgan", "moss", "nectar", "oakley", "oakly", "obelix", "orchid", "oreo", "otto", "ozwald", "pancake", "patches", "penelope", "pepsi", "pillsbury", "polka_dot", "porsche", "prestige", "pretzel", "prudent", "quincy", "raven", "ringo", "ruina", "rusty", "sargent", "scree", "seabun", "seinfield", "skyrise", "snoopy", "sprinkles", "squish", "stewart", "sven", "sweetpea", "sylvester", "theta", "toby", "traffic", "trixie", "tunnel", "una", "upsilon", "valley", "void", "wadsworth", "waffle", "xi", "zombie"],
+      "rare": ["aladdin", "aloysius", "aster", "barbie", "bishop", "blackberry", "blackjack", "boulder", "bugatti", "bun_bun", "burst", "cajun", "canopus", "caramel", "carmine", "casanova", "chevy", "cinnamon", "coconut", "coltron", "crag", "crystal", "dallas", "draco", "eagle", "easter", "egg", "elvis", "favor", "figaro", "fish", "frodo", "gamma", "gravler", "gremlin", "honey", "hope", "hyde", "iota", "iris", "jasper", "jynx", "kalumdai", "kiwi_kiss", "lavender_lemon", "linus", "lumie", "maple_mirage", "midnight", "monalisa", "murphy", "mush_mush", "mutonio", "neptune", "nougat_nebula", "oasis", "olympe", "omicron", "onyx", "orange_obsidian", "orlando", "paddington", "peanut", "pepper", "phantom", "phi", "popcorn", "pride", "pumpkin", "river", "sage", "sherk", "shortcut", "silo", "snowball", "spirit", "spooky", "starfish", "stormy", "sulfur", "sunny", "taxi", "toad", "tornado", "towny", "tricky", "tundra", "uncle_buck", "vlad", "walker", "wesson", "widget", "willow", "zero"],
+      "epic": ["ace", "achilles", "alpine", "angel", "avalanche", "calypso", "castle", "chi", "comet", "delta", "dojo", "dune", "eisen", "gatsby", "grove", "hole", "implode", "jedi", "juniper", "kappa", "ken", "kiera", "kodo", "krys", "lavender", "maxima", "merlin", "minister", "nearquaad", "necron", "neon", "octavia", "pearl", "peppermint_pearl", "pi", "prince", "punch", "quince_quark", "rambo", "raspberry_ripple", "ribbit", "rochie", "saga", "savannah", "simba", "strawberry_swirl", "summit", "surf", "thor", "toffee_tulip", "trix", "turbo", "violet"],
+      "legendary": ["apollo", "april", "atlas", "echo", "el_dorado", "epsilon", "extra", "general", "horizon", "houdini", "kaeman", "lambda", "magic", "mayor", "mystic", "nova", "psi", "rho", "rosebud", "shadow", "solomon", "storm", "sunset", "ube_unicorn", "vanilla_vortex", "walnut_whirl", "xoco_xanudu", "yogurt_yucca"],
+      "mythic": ["dante", "einstein", "galaxy", "king", "mu", "napoleon", "omega", "sigma", "zest_zephyr", "zeta", "zorro"],
+      "divine": ["aurora", "celestia", "orion", "starfire", "vega"]
+    }
+  },
+  "safari": {
+    "_来源": "meowdding-repo（MIT）repo/pv/safari.json",
+    "milestones": [5, 25, 50, 100, 150, 250, 350, 450, 600, 750],
+    "biomes": {"cavern": "Cavern", "forest": "Forest", "haunted": "Haunted", "icy": "Icy"},
+    "critters": [
+      ["CAVERNFISH", "Cavernfish", "cavern"],
+      ["FLITTER", "Flitter", "cavern"],
+      ["SHYWORM", "Shyworm", "cavern"],
+      ["DRIFTLING", "Driftling", "cavern"],
+      ["CHUCKWALLA", "Chuckwalla", "cavern"],
+      ["ROCKMITE", "Rockmite", "cavern"],
+      ["SCRAPPY", "Scrappy", "cavern"],
+      ["SNOOZLE", "Snoozle", "cavern"],
+      ["GEMZIE", "Gemzie", "cavern"],
+      ["FOXTROT", "Foxtrot", "forest"],
+      ["BLUEBIRD", "Bluebird", "forest"],
+      ["HONEYBUG", "Honeybug", "forest"],
+      ["TREEFROG", "Treefrog", "forest"],
+      ["WOODCHUCKER", "Woodchucker", "forest"],
+      ["FLUFFLING", "Fluffling", "forest"],
+      ["HIDEONFLOOR", "Hideonfloor", "forest"],
+      ["PARAKEET", "Parakeet", "forest"],
+      ["MACAW", "Macaw", "forest"],
+      ["AREITA", "Areita", "haunted"],
+      ["BLOODBAT", "Bloodbat", "haunted"],
+      ["DUPLICO", "Duplico", "haunted"],
+      ["GAZER", "Gazer", "haunted"],
+      ["LITTERBUG", "Litterbug", "haunted"],
+      ["SOLSNATCHER", "Solsnatcher", "haunted"],
+      ["GIMMIEGOLD", "Gimmiegold", "haunted"],
+      ["HIDEONWALL", "Hideonwall", "haunted"],
+      ["HIDEYHO", "Hideyho", "haunted"],
+      ["DOOMSPIRAL", "Doomspiral", "haunted"],
+      ["STRONGARM", "Strongarm", "icy"],
+      ["TEPID", "Tepid", "icy"],
+      ["POLARIS", "Polaris", "icy"],
+      ["SHUDDERSQUID", "Shuddersquid", "icy"],
+      ["BILLYGOAT", "Billygoat", "icy"],
+      ["MANTIS_SHRIMP", "Mantis Shrimp", "icy"],
+      ["NOZZLENOSE", "Nozzlenose", "icy"],
+      ["TROODON", "Troodon", "icy"],
+      ["WUMPA", "Wumpa", "icy"]
+    ]
+  },
+  "rift": {
+    "_来源": "meowdding-repo（MIT）repo/pv/rift 、https://hypixelskyblock.minecraft.wiki/w/Enigma_Souls",
+    "timecharms": [
+      ["wyldly_supreme", "Supreme Timecharm"],
+      ["chicken_n_egg", "Chicken N Egg Timecharm"],
+      ["mirrored", "mrahcemiT esrevrorriM"],
+      ["citizen", "SkyBlock Citizen Timecharm"],
+      ["lazy_living", "Living Timecharm"],
+      ["slime", "Globulate Timecharm"],
+      ["vampiric", "Vampiric Timecharm"],
+      ["mountain", "Celestial Timecharm"]
+    ],
+    "eyes": ["wizard_tower", "fisherman_hut", "dreadfarm", "plaza", "colosseum", "castle", "mountaintop"],
+    "souls": 52,
+    "cats": ["first", "second", "third", "fourth", "fifth", "sixth", "seventh", "eight", "ninth"]
+  },
+  "trees": {
+    "_来源": "meowdding-repo（MIT）repo/pv/foraging",
+    "milestones": [10, 15, 75, 150, 250, 500, 1500],
+    "list": [
+      ["FIG", "Fig", "FIG_LOG"],
+      ["MANGROVE", "Mangrove", "MANGROVE_LOG"],
+      ["HELIX", "Helix", "HELIX_LOG"]
+    ]
+  },
+  "community": {"_来源": "https://hypixelskyblock.minecraft.wiki/w/Community_Shop", "list": [["island_size", "岛屿大小"], ["minion_slots", "Minion 位"], ["guests_count", "访客人数"], ["coop_slots", "合作人数"], ["coins_allowance", "零用钱"]]},
+  "contest": {
+    "_来源": "meowdding-repo（MIT）repo/pv/garden_data/misc.json 。个人最佳达到这个数量时加成最高",
+    "best": {"WHEAT": 1000000, "CARROT_ITEM": 3000000, "POTATO_ITEM": 3000000, "PUMPKIN": 1000000, "MELON": 5000000, "MUSHROOM_COLLECTION": 1000000, "CACTUS": 2000000, "SUGAR_CANE": 2000000, "NETHER_STALK": 3000000, "INK_SACK:3": 3000000, "DOUBLE_PLANT": 2000000, "MOONFLOWER": 2000000, "WILD_ROSE": 2000000},
+    "double_drops": 15,
+    "farming_level_cap": 10
+  },
+  "forge": {"_来源": "NEU items 的 forge 配方，单位是秒，不含 Quick Forge 等缩短。molten_forge 是市长 Cole 的 Molten Forge 缩短的比例，见 https://hypixelskyblock.minecraft.wiki/w/The_Forge", "molten_forge": 0.25, "times": {"AMBER_MATERIAL": 21600, "AMBER_NECKLACE": 86400, "AMBER_POLISHED_DRILL_ENGINE": 30, "AMETHYST_GAUNTLET": 86400, "PET_AMMONITE": 259200, "PET_ANKYLOSAURUS": 604800, "BASE_CAMP_TRAVEL_SCROLL": 36000, "BEACON_2": 72000, "BEACON_3": 108000, "BEACON_4": 144000, "BEACON_5": 180000, "BEJEWELED_COLLAR": 7200, "BEJEWELED_HANDLE": 30, "CRYSTAL_HOLLOWS_TRAVEL_SCROLL": 36000, "DIAMONITE": 21600, "DIVAN_BOOTS": 86400, "DIVAN_CHESTPLATE": 86400, "DIVAN_DRILL": 30, "DIVAN_HELMET": 86400, "DIVAN_LEGGINGS": 86400, "DIVAN_PENDANT": 604800, "DIVAN_POWDER_COATING": 129600, "DRILL_ENGINE": 108000, "DWARVEN_HANDWARMERS": 14400, "DWARVEN_METAL": 86400, "FORGE_TRAVEL_SCROLL": 18000, "FRIGID_HUSK": 21600, "FUEL_TANK": 36000, "GEMSTONE_CHAMBER": 14400, "GEMSTONE_DRILL_1": 14400, "GEMSTONE_DRILL_2": 30, "GEMSTONE_DRILL_3": 30, "GEMSTONE_DRILL_4": 30, "GEMSTONE_FUEL_TANK": 30, "GEMSTONE_MIXTURE": 14400, "GLACITE_AMALGAMATION": 14400, "GLACITE_CHISEL": 30, "GLACITE_LANTERN": 43200, "GLEAMING_CRYSTAL": 21600, "PET_GOBLIN": 604800, "GOBLIN_OMELETTE": 64800, "GOBLIN_OMELETTE_BLUE_CHEESE": 64800, "GOBLIN_OMELETTE_PESTO": 64800, "GOBLIN_OMELETTE_SPICY": 64800, "GOBLIN_OMELETTE_SUNNY_SIDE": 64800, "GOLDEN_PLATE": 21600, "HOT_STUFF": 21600, "JADE_BELT": 86400, "PET_MAMMOTH": 604800, "MITHRIL_BELT": 3600, "MITHRIL_CLOAK": 3600, "MITHRIL_DRILL_1": 14400, "MITHRIL_DRILL_2": 30, "MITHRIL_DRILL_ENGINE": 86400, "MITHRIL_FUEL_TANK": 86400, "MITHRIL_GAUNTLET": 3600, "MITHRIL_LANTERN": 1800, "MITHRIL_NECKLACE": 3600, "MITHRIL_PLATE": 64800, "PET_MOLE": 259200, "PET_PENGUIN": 604800, "PERFECTLY_CUT_FUEL_TANK": 30, "PERFECT_AMBER_GEM": 72000, "PERFECT_AMETHYST_GEM": 72000, "PERFECT_AQUAMARINE_GEM": 72000, "PERFECT_CHISEL": 30, "PERFECT_CITRINE_GEM": 72000, "PERFECT_JADE_GEM": 72000, "PERFECT_JASPER_GEM": 72000, "PERFECT_ONYX_GEM": 72000, "PERFECT_OPAL_GEM": 72000, "PERFECT_PERIDOT_GEM": 72000, "PERFECT_PLATE": 1800, "PERFECT_RUBY_GEM": 72000, "PERFECT_SAPPHIRE_GEM": 72000, "PERFECT_TOPAZ_GEM": 72000, "PETRIFIED_STARFALL": 21600, "POCKET_ICEBERG": 21600, "POLISHED_TOPAZ_ROD": 43200, "PORTABLE_CAMPFIRE": 1800, "POWDER_OF_ONE": 3600, "POWDER_OF_THE_FEW": 3600, "POWDER_OF_THE_MANY": 21600, "POWER_CRYSTAL": 7200, "POWER_RELIC": 28800, "PET_PRECURSOR_DRONE": 259200, "PURE_MITHRIL": 21600, "REFINED_DIAMOND": 28800, "REFINED_MITHRIL": 21600, "REFINED_TITANIUM": 43200, "REFINED_TUNGSTEN": 3600, "REFINED_UMBER": 3600, "REINFORCED_CHISEL": 30, "ROCK_GEMSTONE": 21600, "RUBY_POLISHED_DRILL_ENGINE": 30, "SAPPHIRE_CLOAK": 86400, "SAPPHIRE_POLISHED_DRILL_ENGINE": 30, "SECRET_RAILROAD_PASS": 30, "SKELETON_KEY": 1800, "PET_SPINOSAURUS": 604800, "STARFALL_SEASONING": 64800, "TITANIUM_ARTIFACT": 129600, "TITANIUM_BELT": 16200, "TITANIUM_CLOAK": 16200, "TITANIUM_DRILL_1": 14400, "TITANIUM_DRILL_2": 30, "TITANIUM_DRILL_3": 30, "TITANIUM_DRILL_4": 30, "TITANIUM_DRILL_ENGINE": 30, "TITANIUM_FUEL_TANK": 30, "TITANIUM_GAUNTLET": 16200, "TITANIUM_LANTERN": 14400, "TITANIUM_NECKLACE": 16200, "TITANIUM_RELIC": 259200, "TITANIUM_TALISMAN": 50400, "TITANIUM_TESSERACT": 21600, "TUNGSTEN_KEY": 30, "TUNGSTEN_KEYCHAIN": 64800, "TUNGSTEN_PLATE": 10800, "PET_TYRANNOSAURUS": 604800, "UMBER_KEY": 30, "UMBER_PLATE": 10800}},
+  "autopet": {"_来源": "https://hypixelskyblock.minecraft.wiki/w/Pets#Autopet ；没列出的条件显示存档里的编号",
+    "when": {"FISH": "开始钓鱼", "START_SLAYER_QUEST": "开始 Slayer 任务", "BOSS_SPAWN": "Boss 出现"},
+    "unless": {"HAS_EQUIPPED_PET": "已出战 {pet}", "NOT_IN_ISLAND": "不在 {island}"}},
+  "dragons": ["superior", "strong", "unstable", "young", "wise", "old", "protector"],
+  "races": {
+    "_来源": "字段来自公开存档",
+    "list": {"chicken_race_best_time_2": "Chicken Race", "chicken_race_best_time": "Chicken Race（旧）", "foraging_race_best_time": "Woods Race", "end_race_best_time": "End Race", "rift_race_best_time": "Rift Race"}
+  }
+}

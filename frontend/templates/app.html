@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SkyBlock 机器人</title>
+  <link rel="icon" type="image/svg+xml" href="{{ asset('favicon.svg') }}">
+  <link rel="stylesheet" href="{{ asset('admin/admin.css') }}">
+  {% include "_theme.html" %}
+  {# 页面文件统一 import '@admin/core'，由这里映射到带版本号的地址，更新后浏览器不会用到旧文件 #}
+  <script type="importmap" nonce="{{ csp_nonce() }}">{"imports": {"@admin/core": "{{ asset('admin/core.js') }}", "@admin/labels": "{{ asset('admin/labels.js') }}"}}</script>
+  <script nonce="{{ csp_nonce() }}">window.__APP__ = {{ {"mode": mode, "pages": pages, "zone": zone_name()} | tojson }};</script>
+</head>
+<body>
+  <div id="app"><div class="loading" style="grid-column:1/-1" aria-label="正在加载"><i></i><i></i><i></i></div></div>
+  <div id="toasts" aria-live="polite"></div>
+  <noscript>网站需要启用 JavaScript。</noscript>
+  <script type="module" src="{{ asset('admin/app.js') }}"></script>
+</body>
+</html>

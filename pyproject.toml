@@ -1,0 +1,67 @@
+[project]
+name = "qqbot"
+version = "0.1.0"
+description = "Hypixel SkyBlock 和 Minecraft 查询机器人，支持 QQ、Discord 和 AstrBot，附管理后台"
+requires-python = ">=3.12"
+readme = "README.md"
+license = { text = "MIT" }
+dependencies = [
+    # QQ 接入层（app/bot/adapters/qq.py），其他部分不依赖它
+    "nonebot2>=2.3.0",
+    "nonebot-adapter-onebot>=2.4.0",
+    # 通用接口
+    "websockets>=13.0",
+    # Web 后端
+    "fastapi>=0.115.0",
+    "starlette>=1.0.1",
+    "uvicorn[standard]>=0.30.0",
+    "jinja2>=3.1.6",
+    # 异步 HTTP
+    "httpx>=0.27.0",
+    # 数据库
+    "aiosqlite>=0.20.0",
+    "sqlalchemy>=2.0.30",
+    "greenlet>=3.0.0",
+    "alembic>=1.13.0",
+    # 任务调度
+    "apscheduler>=3.10.0",
+    # 图片生成
+    "pillow>=10.3.0",
+    # 系统监控
+    "psutil>=5.9.0",
+    # NBT 解析（SkyBlock 物品）
+    "nbt>=1.5.0",
+    # 配置
+    "pydantic>=2.7.0",
+    "pydantic-settings>=2.3.0",
+    "python-dotenv>=1.0.0",
+    # 日志
+    "structlog>=24.1.0",
+    # 密码哈希
+    "bcrypt>=4.1.0",
+]
+
+[project.optional-dependencies]
+discord = ["discord.py>=2.4"]
+dev = [
+    "pytest>=8.0.0",
+    "pytest-asyncio>=0.23.0",
+    "ruff>=0.4.0",
+    "mypy>=1.10.0",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["app"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"

@@ -1,0 +1,35 @@
+{
+  "_说明": "/calendar、/events、/fc 用的活动和作物。月份 0 是 Early Spring、11 是 Late Winter；from、to 是 [月, 日]，to 当天也算在内。来源：hypixelskyblock.minecraft.wiki 的 Events，2026-12-28。",
+  "yearly": [
+    {"name": "Hoppity's Hunt", "icon": "PET_RABBIT", "from": [0, 1], "to": [2, 31], "about": "寻找巧克力兔子"},
+    {"name": "Election Over", "icon": "JUKEBOX", "from": [2, 27], "to": [2, 27], "about": "选举结束，新市长就任"},
+    {"name": "Traveling Zoo", "icon": "PET_LION", "from": [3, 1], "to": [3, 3], "about": "Oringo 出售宠物"},
+    {"name": "Election Booth Opens", "icon": "JUKEBOX", "from": [5, 27], "to": [5, 27], "about": "开始投票选市长"},
+    {"name": "Harvest Feast", "icon": "WHEAT", "from": [6, 1], "to": [8, 31], "about": "当季作物掉落 Seasoning 和稀有作物，每月轮换"},
+    {"name": "Spooky Festival", "icon": "JACK_O_LANTERN", "from": [7, 29], "to": [7, 31], "about": "怪物掉落糖果，向 Fear Mongerer 兑换"},
+    {"name": "Traveling Zoo", "icon": "PET_LION", "from": [9, 1], "to": [9, 3], "about": "Oringo 出售宠物"},
+    {"name": "Jerry's Workshop", "icon": "SNOW_BALL", "from": [11, 1], "to": [11, 31], "about": "冬季岛开放"},
+    {"name": "Season of Jerry", "icon": "WHITE_GIFT", "from": [11, 24], "to": [11, 26], "about": "保护冬季岛，收集礼物"},
+    {"name": "New Year Celebration", "icon": "NEW_YEAR_CAKE", "from": [11, 29], "to": [11, 31], "about": "向 Baker 领取新年蛋糕"}
+  ],
+  "cycle": 12,
+  "_cycle": "每 12 年一次、持续一整年的活动，first 是有记录的一年",
+  "cycles": [
+    {"name": "Year of the Pig", "icon": "PET_PIG", "first": 407, "about": "追赶 Shiny Pig 收集宝藏"},
+    {"name": "Year of the Seal", "icon": "PET_SEAL", "first": 402, "about": "钓鱼和沙滩球小游戏"},
+    {"name": "Year of the Witch", "icon": "PET_BLACK_CAT", "first": 476, "about": "收集材料制作女巫炖菜"}
+  ],
+  "_perks": "市长或部长有这个能力时才有的活动。days 是每个月的几号到几号；没有写就是整个任期。replaces：取代同名的年度活动",
+  "perks": {
+    "Fishing Festival": {"icon": "FISHING_ROD", "days": [1, 3], "about": "可以钓到鲨鱼"},
+    "Mining Fiesta": {"icon": "IRON_PICKAXE", "about": "采矿加成，掉落 Refined Mineral 和 Glossy Gemstone"},
+    "Mythological Ritual": {"icon": "ANCESTRAL_SPADE", "about": "挖掘 Griffin Burrow，击败神话生物"},
+    "Grand Feast": {"icon": "WHEAT", "about": "Harvest Feast 延长到整个任期，作物每月轮换", "replaces": "Harvest Feast"},
+    "Chivalrous Carnival": {"icon": "DOUBLE_PLANT", "about": "嘉年华小游戏"}
+  },
+  "crops": {
+    "Wheat": ["WHEAT", "小麦"], "Carrot": ["CARROT_ITEM", "胡萝卜"], "Potato": ["POTATO_ITEM", "马铃薯"], "Pumpkin": ["PUMPKIN", "南瓜"], "Melon": ["MELON", "西瓜"],
+    "Mushroom": ["MUSHROOM_COLLECTION", "蘑菇"], "Cactus": ["CACTUS", "仙人掌"], "Sugar Cane": ["SUGAR_CANE", "甘蔗"], "Nether Wart": ["NETHER_STALK", "地狱疣"], "Cocoa Beans": ["INK_SACK:3", "可可豆"],
+    "Sunflower": ["DOUBLE_PLANT", "向日葵"], "Moonflower": ["MOONFLOWER", "月光花"], "Wild Rose": ["WILD_ROSE", "野玫瑰"]
+  }
+}

@@ -1,0 +1,7 @@
+name: astrbot_plugin_pixelbot
+display_name: PixelBot
+desc: 接入 PixelBot，在 AstrBot 支持的平台查询 Hypixel SkyBlock 和 Minecraft 数据
+short_desc: Hypixel SkyBlock 查询
+version: "1.0.0"
+author: Steve
+astrbot_version: ">=4.9.2"

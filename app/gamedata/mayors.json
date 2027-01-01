@@ -1,0 +1,28 @@
+{
+  "_说明": "市长的代表颜色（游戏内名字的颜色）和特殊市长的规律。头像在 icon_heads.json 的 MAYOR_名字。出处：NEU 的 *_MAYOR_MONSTER 和 https://hypixelskyblock.minecraft.wiki/w/Mayor_Elections",
+  "colors": {
+    "Aatrox": "green", "Barry": "dark_purple", "Cole": "yellow", "Dante": "light_purple", "Derpy": "light_purple", "Diana": "dark_green", "Diaz": "gold",
+    "Finnegan": "red", "Foxy": "light_purple", "Jerry": "light_purple", "Marina": "aqua", "Paul": "red", "Scorpius": "blue"
+  },
+  "special": {
+    "_说明": "年份能被 every 整除的选举有特殊市长，从 first_year 开始按 order 轮流。exceptions 是换成别人的年份。last_year 之后不再参选的，那一届写「未公布」。",
+    "first_year": 96,
+    "every": 8,
+    "order": ["Scorpius", "Derpy", "Jerry"],
+    "exceptions": {"128": "Dante", "464": "Aura"},
+    "last_year": {"Scorpius": 528},
+    "perks": {
+      "Derpy": [
+        ["QUAD TAXES!!!", "Pay 4x the normal amount of taxes!"],
+        ["TURBO MINIONS!!!", "Minions have double the output!"],
+        ["DOUBLE MOBS HP!!!", "ALL monsters have double Health!"],
+        ["MOAR SKILLZ!!!", "Gain +50% more skill experience!"]
+      ],
+      "Jerry": [
+        ["Perkpocalypse", "Activates all perks of another mayor every 18 SkyBlock days (6 hours)."],
+        ["Statspocalypse", "Increases all Combat and Miscellaneous stats by 10%."],
+        ["Jerrypocalypse", "Reveal hidden Jerries from logging, farming, mining and killing mobs."]
+      ]
+    }
+  }
+}

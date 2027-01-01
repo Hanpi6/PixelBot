@@ -1,0 +1,109 @@
+{
+  "_说明": "Slayer 等级和奖励。xp 是升到每一级需要的累计经验（和技能表不同）；rewards 是每一级新增的永久加成。新 Boss 照样添加一项即可，没有登记的 Boss 也会显示，只是没有等级。来源：hypixelskyblock.minecraft.wiki，2026-12。",
+  "bosses": {
+    "zombie": {
+      "name": "僵尸",
+      "en": "Revenant Horror",
+      "icon": "REVENANT_FLESH",
+      "tiers": 5,
+      "xp": [5, 15, 200, 1000, 5000, 20000, 100000, 400000, 1000000],
+      "rewards": [
+        {"health": 2},
+        {"health": 2},
+        {"health": 3},
+        {"health": 3},
+        {"health": 4},
+        {"health": 4},
+        {"health": 5},
+        {"health": 5, "health_regen": 30},
+        {"health": 6}
+      ]
+    },
+    "spider": {
+      "name": "蜘蛛",
+      "en": "Tarantula Broodfather",
+      "icon": "TARANTULA_WEB",
+      "tiers": 5,
+      "xp": [5, 25, 200, 1000, 5000, 20000, 100000, 400000, 1000000],
+      "rewards": [
+        {"crit_damage": 1},
+        {"crit_damage": 1},
+        {"crit_damage": 1},
+        {"crit_damage": 1},
+        {"crit_damage": 2},
+        {"crit_damage": 2},
+        {"crit_damage": 2},
+        {"crit_damage": 3, "alchemy_wisdom": 5},
+        {"crit_damage": 3}
+      ]
+    },
+    "wolf": {
+      "name": "狼",
+      "en": "Sven Packmaster",
+      "icon": "WOLF_TOOTH",
+      "tiers": 5,
+      "xp": [10, 30, 250, 1500, 5000, 20000, 100000, 400000, 1000000],
+      "rewards": [
+        {"speed": 1},
+        {"health": 2},
+        {"speed": 1},
+        {"health": 2},
+        {"crit_damage": 1},
+        {"health": 3},
+        {"crit_damage": 2},
+        {"speed": 1},
+        {"health": 5}
+      ]
+    },
+    "enderman": {
+      "name": "末影人",
+      "en": "Voidgloom Seraph",
+      "icon": "NULL_SPHERE",
+      "tiers": 4,
+      "xp": [10, 30, 250, 1500, 5000, 20000, 100000, 400000, 1000000],
+      "rewards": [
+        {"health": 1},
+        {"intelligence": 2},
+        {"health": 2},
+        {"intelligence": 2},
+        {"health": 3},
+        {"intelligence": 5},
+        {"health": 4},
+        {"intelligence": 4},
+        {"health": 5, "tracking": 5}
+      ]
+    },
+    "blaze": {
+      "name": "烈焰人",
+      "en": "Inferno Demonlord",
+      "icon": "DERELICT_ASHE",
+      "tiers": 4,
+      "xp": [10, 30, 250, 1500, 5000, 20000, 100000, 400000, 1000000],
+      "rewards": [
+        {"health": 3},
+        {"strength": 1},
+        {"health": 4},
+        {"true_defense": 1},
+        {"health": 5},
+        {"strength": 2},
+        {"health": 6},
+        {"true_defense": 2},
+        {"health": 7}
+      ]
+    },
+    "vampire": {
+      "name": "吸血鬼",
+      "en": "Riftstalker Bloodfiend",
+      "icon": "COVEN_SEAL",
+      "tiers": 5,
+      "xp": [20, 75, 240, 840, 2400],
+      "rewards": [
+        {"rift_time": 20},
+        {"rift_time": 30},
+        {"rift_time": 45},
+        {"rift_time": 60},
+        {"rift_time": 80}
+      ]
+    }
+  }
+}

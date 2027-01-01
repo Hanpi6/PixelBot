@@ -1,0 +1,38 @@
+{
+  "name": "Minecraft cnFont+Custom enFont",
+  "order": 2,
+  "roles": {
+    "text": {
+      "en": {
+        "file": "CardPixel.ttf",
+        "scale": 1.12
+      },
+      "cn": {
+        "file": "MinecraftCN.otf",
+        "grid": 16
+      }
+    },
+    "strong": {
+      "en": {
+        "file": "CardPixel.ttf",
+        "scale": 1.12
+      },
+      "cn": {
+        "file": "MinecraftCN.otf",
+        "grid": 16,
+        "bold": 0.5
+      }
+    },
+    "display": {
+      "en": {
+        "file": "CardPixel.ttf",
+        "scale": 1.12
+      },
+      "cn": {
+        "file": "MinecraftCN.otf",
+        "grid": 16,
+        "bold": 0.5
+      }
+    }
+  }
+}

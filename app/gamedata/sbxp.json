@@ -1,0 +1,258 @@
+{
+  "_说明": "SkyBlock 经验的全部资料，数值见 https://hypixelskyblock.minecraft.wiki/w/SkyBlock_Levels 。游戏更新时通常只改这个文件，写法和步骤见 docs/游戏更新指南.md，改完执行 python scripts/check_gamedata.py。",
+  "version": "0.28.0.15",
+  "_项目": "max 上限；how 怎么拿；from 怎么算（算法见 services/skyblock/sbxp_rules.py），读不到的改写 unread；zero_if 有这份资料时没写的算 0；about 约数；least 只读得到一部分；capped 超过上限不再给；retired 游戏已经移除，只有拿到过的玩家才显示",
+  "not_xp": ["DEFEAT_"],
+  "_not_xp": "completed_tasks 里已经用别的方法算过、或者确定不给经验的编号开头（DEFEAT_ 是 Slayer 首杀，看击杀数）",
+  "categories": [
+    {"key": "core", "name": "核心", "en": "Core", "aliases": ["core", "核心", "基础"], "icon": "NETHER_STAR", "tasks": [
+      {"key": "skills", "name": "技能升级", "max": 8710, "how": "1–10 级每级 5，11–25 级 10，26–50 级 20，51–60 级 30", "from": [
+        {"calc": "level", "path": "player_data.experience.*", "skip": ["SKILL_RUNECRAFTING", "SKILL_SOCIAL"], "curve": "skill", "steps": [[10, 5], [25, 10], [50, 20], [60, 30]]}]},
+      {"key": "museum", "name": "博物馆", "max": 3698, "how": "向博物馆捐赠未捐过的物品，稀有度越高经验越多", "about": true, "from": [
+        {"calc": "museum"}]},
+      {"key": "collections", "name": "收集物等级", "max": 3168, "how": "每解锁一级收集物 4", "from": [
+        {"calc": "ids", "path": "player_data.unlocked_coll_tiers", "team": true, "numbered": true, "xp": 4}]},
+      {"key": "minions", "name": "合成 Minion", "max": 3443, "how": "每合成一种新等级都有，1–6 级 1，11 级 12，12 级 24", "from": [
+        {"calc": "ids", "path": "player_data.crafted_generators", "team": true, "steps": [1, 1, 1, 1, 1, 1, 2, 3, 4, 6, 12, 24]}]},
+      {"key": "accessories", "name": "魔法力量", "max": 2304, "how": "护符袋每 1 点魔法力量 1，按历史最高计算", "from": [
+        {"calc": "count", "path": "accessory_bag_storage.highest_magical_power", "xp": 1}]},
+      {"key": "pets", "name": "宠物分数", "max": 1575, "how": "每 1 分 3，稀有度越高分数越高", "from": [
+        {"calc": "count", "path": "leveling.highest_pet_score", "xp": 3}]},
+      {"key": "fairy_souls", "name": "仙女之魂", "max": 590, "how": "每 5 个 10，找 Tia 兑换", "zero_if": "fairy_soul", "from": [
+        {"calc": "count", "path": "fairy_soul.total_collected", "xp": 10, "per": 5}]},
+      {"key": "fast_travel", "name": "快速传送", "max": 405, "how": "每张 Travel Scroll 15", "from": [
+        {"calc": "task", "prefix": "FAST_TRAVEL_", "xp": 15}]},
+      {"key": "bank", "name": "银行升级", "max": 200, "how": "升级合作银行，等级越高经验越多", "from": [
+        {"calc": "task", "prefix": "BANK_UPGRADE_", "names": {"GOLD": 20, "DELUXE": 25, "SUPER_DELUXE": 30, "PREMIER": 35, "LUXURIOUS": 40, "PALATIAL": 50}}]}
+    ]},
+    {"key": "event", "name": "活动", "en": "Event", "aliases": ["event", "活动"], "icon": "NEW_YEAR_CAKE", "tasks": [
+      {"key": "hoppity", "name": "巧克力工厂", "max": 285, "how": "每次 Prestige 25，每只神话或神圣兔子 10", "zero_if": "events.easter", "from": [
+        {"calc": "count", "path": "events.easter.chocolate_level", "xp": 25, "add": -1, "cap": 5},
+        {"calc": "count", "path": "events.easter.rabbits.*", "xp": 10, "as": "yes", "only": ["dante", "einstein", "galaxy", "king", "mu", "napoleon", "omega", "sigma", "zest_zephyr", "zeta", "zorro", "aurora", "celestia", "orion", "starfire", "vega"]}]},
+      {"key": "spooky", "name": "Spooky Festival 名次", "max": 225, "how": "在活动中收集糖果以获得更高名次", "from": [
+        {"calc": "task", "prefix": "SPOOKY_FESTIVAL_", "names": {"WOOD": 10, "STONE": 20, "IRON": 30, "GOLD": 40, "DIAMOND": 50, "EMERALD": 75}}]},
+      {"key": "fiesta", "name": "Mining Fiesta 挖矿", "max": 200, "how": "活动期间每挖 5,000 个矿 1", "zero_if": "leveling", "capped": true, "from": [
+        {"calc": "count", "path": "leveling.mining_fiesta_ores_mined", "xp": 1, "per": 5000}]},
+      {"key": "contest", "name": "农业比赛", "max": 130, "how": "每种作物首次获得金牌及以上 10", "from": [
+        {"calc": "task", "prefix": "FARMING_CONTEST_", "xp": 10}]},
+      {"key": "yotw", "name": "女巫之年料理", "max": 105, "how": "每种炖菜第一次做 5", "from": [
+        {"calc": "task", "prefix": "YOTW_STEW_", "xp": 5}]},
+      {"key": "festival", "name": "Fishing Festival 鲨鱼", "max": 100, "how": "活动期间每杀 50 只鲨鱼 1", "zero_if": "leveling", "capped": true, "from": [
+        {"calc": "count", "path": "leveling.fishing_festival_sharks_killed", "xp": 1, "per": 50}]},
+      {"key": "seasoning", "name": "Harvest Feast 调味料", "max": 100, "how": "每 15 个调味料 1", "unread": "存档中无此项资料"},
+      {"key": "shop_spooky", "name": "Spooky 商店", "max": 49, "how": "用活动代币买商店里的加成", "from": [
+        {"calc": "task", "prefix": "SPOOKY_FESTIVAL_", "steps": "perk_tiers"}]},
+      {"key": "shop_winter", "name": "Jerry 商店", "max": 49, "how": "用活动代币买商店里的加成", "from": [
+        {"calc": "task", "prefix": "WINTER_", "steps": "perk_tiers"}]},
+      {"key": "shop_fishing", "name": "钓鱼节商店", "max": 49, "how": "用活动代币买商店里的加成", "from": [
+        {"calc": "task", "prefix": "FISHING_FESTIVAL_", "steps": "perk_tiers"}]},
+      {"key": "shop_mining", "name": "挖矿节商店", "max": 49, "how": "用活动代币买商店里的加成", "from": [
+        {"calc": "task", "prefix": "NATIONAL_MINING_MONTH_", "steps": "perk_tiers"}]},
+      {"key": "shop_ritual", "name": "神话仪式商店", "max": 49, "how": "用活动代币买商店里的加成", "from": [
+        {"calc": "task", "prefix": "MYTHOLOGICAL_RITUAL_", "steps": "perk_tiers"}]},
+      {"key": "shop_feast", "name": "丰收节商店", "max": 49, "how": "用活动代币买商店里的加成", "from": [
+        {"calc": "task", "prefix": "HARVEST_FEAST_", "steps": "perk_tiers"}]}
+    ]},
+    {"key": "dungeon", "name": "地牢", "en": "Dungeon", "aliases": ["dungeon", "dungeons", "地牢", "地下城"], "icon": "WITHER_RELIC", "tasks": [
+      {"key": "catacombs", "name": "地牢等级", "max": 1220, "how": "1–39 级每级 20，40–50 级 40", "from": [
+        {"calc": "level", "path": "dungeons.dungeon_types.catacombs.experience", "curve": "dungeon", "steps": [[39, 20], [50, 40]]}]},
+      {"key": "classes", "name": "职业等级", "max": 1000, "how": "五个职业每级 4", "from": [
+        {"calc": "level", "path": "dungeons.player_classes.*.experience", "curve": "dungeon", "steps": [[50, 4]]}]},
+      {"key": "floors", "name": "首次通关", "max": 540, "how": "入口到 F4 各 20，F5–F7 各 30，大师楼层各 50", "from": [
+        {"calc": "task", "prefix": "COMPLETE_CATACOMBS", "steps": [20, 20, 20, 20, 20, 30, 30, 30], "start": 0},
+        {"calc": "task", "prefix": "COMPLETE_MASTER_CATACOMBS", "xp": 50}]}
+    ]},
+    {"key": "essence", "name": "精粹商店", "en": "Essence Shop", "aliases": ["essence", "精粹", "精粹商店"], "icon": "ESSENCE_WITHER", "tasks": [
+      {"key": "essence_safari", "name": "Safari 精粹商店", "max": 416, "how": "用精粹买加成，等级越高经验越多", "from": [
+        {"calc": "task", "prefix": "SAFARI_ESSENCE_", "steps": "perk_tiers"}]},
+      {"key": "essence_diamond", "name": "Diamond 精粹商店", "max": 226, "how": "用精粹买加成，等级越高经验越多", "from": [
+        {"calc": "task", "prefix": "DIAMOND_ESSENCE_RHINESTONE_INFUSION_", "xp": 1},
+        {"calc": "task", "prefix": "DIAMOND_ESSENCE_", "steps": "perk_tiers"}]},
+      {"key": "essence_fossil", "name": "Fossil 精粹商店", "max": 226, "how": "用精粹买加成，等级越高经验越多", "from": [
+        {"calc": "task", "prefix": "FOSSIL_ESSENCE_", "steps": "perk_tiers"}]},
+      {"key": "essence_crimson", "name": "Crimson 精粹商店", "max": 194, "how": "用精粹买加成，等级越高经验越多", "from": [
+        {"calc": "task", "prefix": "CRIMSON_ESSENCE_", "steps": "perk_tiers"}]},
+      {"key": "essence_gold", "name": "Gold 精粹商店", "max": 188, "how": "用精粹买加成，等级越高经验越多", "from": [
+        {"calc": "task", "prefix": "GOLD_ESSENCE_", "steps": "perk_tiers"}]},
+      {"key": "essence_dragon", "name": "Dragon 精粹商店", "max": 185, "how": "用精粹买加成，等级越高经验越多", "from": [
+        {"calc": "task", "prefix": "DRAGON_ESSENCE_", "steps": "perk_tiers"}]},
+      {"key": "essence_forest", "name": "Forest 精粹商店", "max": 171, "how": "用精粹买加成，等级越高经验越多", "from": [
+        {"calc": "task", "prefix": "FOREST_ESSENCE_", "steps": "perk_tiers"}]},
+      {"key": "essence_wither", "name": "Wither 精粹商店", "max": 161, "how": "用精粹买加成，等级越高经验越多", "from": [
+        {"calc": "task", "prefix": "WITHER_ESSENCE_", "steps": "perk_tiers"}]},
+      {"key": "essence_undead", "name": "Undead 精粹商店", "max": 128, "how": "用精粹买加成，等级越高经验越多", "from": [
+        {"calc": "task", "prefix": "UNDEAD_ESSENCE_", "steps": "perk_tiers"}]},
+      {"key": "essence_spider", "name": "Spider 精粹商店", "max": 126, "how": "用精粹买加成，等级越高经验越多", "from": [
+        {"calc": "task", "prefix": "SPIDER_ESSENCE_", "steps": "perk_tiers"}]},
+      {"key": "essence_ice", "name": "Ice 精粹商店", "max": 121, "how": "用精粹买加成，等级越高经验越多", "from": [
+        {"calc": "task", "prefix": "ICE_ESSENCE_", "steps": "perk_tiers"}]}
+    ]},
+    {"key": "slaying", "name": "战斗", "en": "Slaying", "aliases": ["slaying", "战斗", "击杀", "slayer"], "icon": "ASPECT_OF_THE_DRAGON", "tasks": [
+      {"key": "bestiary", "name": "怪物图鉴", "max": 5635, "how": "每升一级 1，每 10 个里程碑再加 10", "about": true, "from": [
+        {"calc": "count", "path": "bestiary.milestone.last_claimed_milestone", "xp": 10},
+        {"calc": "count", "path": "bestiary.milestone.last_claimed_milestone", "xp": 10, "per": 10}]},
+      {"key": "slayer_levels", "name": "Slayer 等级", "max": 3825, "how": "1–9 级分别是 15、25、35、50、75、100、125、150、150", "zero_if": "leveling", "from": [
+        {"calc": "level", "path": "slayer.slayer_bosses.*.xp", "curve": "slayer", "steps": [15, 25, 35, 50, 75, 100, 125, 150, 150]}]},
+      {"key": "slayer_kills", "name": "击败每种 Slayer", "max": 1200, "how": "每个难度第一次击败，I–II 级 25，III–IV 级 50，V 级 75", "zero_if": "leveling", "from": [
+        {"calc": "count", "path": "slayer.slayer_bosses.*.boss_kills_tier_0", "xp": 25, "as": "yes"},
+        {"calc": "count", "path": "slayer.slayer_bosses.*.boss_kills_tier_1", "xp": 25, "as": "yes"},
+        {"calc": "count", "path": "slayer.slayer_bosses.*.boss_kills_tier_2", "xp": 50, "as": "yes"},
+        {"calc": "count", "path": "slayer.slayer_bosses.*.boss_kills_tier_3", "xp": 50, "as": "yes"},
+        {"calc": "count", "path": "slayer.slayer_bosses.*.boss_kills_tier_4", "xp": 75, "as": "yes"}]},
+      {"key": "boss_collections", "name": "Boss 收集", "max": 1015, "how": "地牢 Boss 和 Kuudra 的击杀次数，大师楼层算两次", "zero_if": "leveling", "from": [
+        {"calc": "milestones", "path": {"sum": ["dungeons.dungeon_types.catacombs.tier_completions.1", {"path": "dungeons.dungeon_types.master_catacombs.tier_completions.1", "times": 2}]}, "need": [25, 50, 100, 150, 250, 1000], "xp": [15, 15, 15, 25, 25, 25]},
+        {"calc": "milestones", "path": {"sum": ["dungeons.dungeon_types.catacombs.tier_completions.2", {"path": "dungeons.dungeon_types.master_catacombs.tier_completions.2", "times": 2}]}, "need": [25, 50, 100, 150, 250, 1000], "xp": [15, 15, 15, 25, 25, 25]},
+        {"calc": "milestones", "path": {"sum": ["dungeons.dungeon_types.catacombs.tier_completions.3", {"path": "dungeons.dungeon_types.master_catacombs.tier_completions.3", "times": 2}]}, "need": [25, 50, 100, 150, 250, 1000], "xp": [15, 15, 15, 25, 25, 25]},
+        {"calc": "milestones", "path": {"sum": ["dungeons.dungeon_types.catacombs.tier_completions.4", {"path": "dungeons.dungeon_types.master_catacombs.tier_completions.4", "times": 2}]}, "need": [25, 50, 150, 250, 400, 1000], "xp": [15, 15, 15, 25, 25, 25]},
+        {"calc": "milestones", "path": {"sum": ["dungeons.dungeon_types.catacombs.tier_completions.5", {"path": "dungeons.dungeon_types.master_catacombs.tier_completions.5", "times": 2}]}, "need": [50, 100, 150, 250, 500, 750, 1000], "xp": [15, 15, 15, 25, 25, 25, 25]},
+        {"calc": "milestones", "path": {"sum": ["dungeons.dungeon_types.catacombs.tier_completions.6", {"path": "dungeons.dungeon_types.master_catacombs.tier_completions.6", "times": 2}]}, "need": [50, 100, 150, 250, 500, 750, 1000], "xp": [15, 15, 15, 25, 25, 25, 25]},
+        {"calc": "milestones", "path": {"sum": ["dungeons.dungeon_types.catacombs.tier_completions.7", {"path": "dungeons.dungeon_types.master_catacombs.tier_completions.7", "times": 2}]}, "need": [50, 100, 150, 250, 500, 750, 1000], "xp": [15, 15, 15, 25, 25, 25, 25]},
+        {"calc": "milestones", "path": {"sum": [{"path": "nether_island_player_data.kuudra_completed_tiers.none", "times": 1}, {"path": "nether_island_player_data.kuudra_completed_tiers.hot", "times": 2}, {"path": "nether_island_player_data.kuudra_completed_tiers.burning", "times": 3}, {"path": "nether_island_player_data.kuudra_completed_tiers.fiery", "times": 4}, {"path": "nether_island_player_data.kuudra_completed_tiers.infernal", "times": 5}]}, "need": [10, 100, 500, 2000, 5000], "xp": [10, 15, 20, 25, 30]}]},
+      {"key": "kuudra", "name": "Kuudra", "max": 300, "how": "每个难度第一次通关，20 到 100", "from": [
+        {"calc": "task", "prefix": "KILL_KUUDRA_", "names": {"NONE": 20, "HOT": 40, "BURNING": 60, "FIERY": 80, "INFERNAL": 100}}]},
+      {"key": "dragons", "name": "末地龙", "max": 200, "how": "每种龙第一次击杀 25，Superior 50", "from": [
+        {"calc": "task", "prefix": "KILL_SUPERIOR_DRAGON", "xp": 50},
+        {"calc": "task", "prefix": "KILL_OLD_DRAGON", "xp": 25},
+        {"calc": "task", "prefix": "KILL_YOUNG_DRAGON", "xp": 25},
+        {"calc": "task", "prefix": "KILL_WISE_DRAGON", "xp": 25},
+        {"calc": "task", "prefix": "KILL_PROTECTOR_DRAGON", "xp": 25},
+        {"calc": "task", "prefix": "KILL_UNSTABLE_DRAGON", "xp": 25},
+        {"calc": "task", "prefix": "KILL_STRONG_DRAGON", "xp": 25}]},
+      {"key": "mythos", "name": "神话生物", "max": 100, "how": "Diana 当市长时每杀 100 只 1", "zero_if": "leveling", "capped": true, "from": [
+        {"calc": "count", "path": "player_stats.mythos.kills", "xp": 1, "per": 100}]},
+      {"key": "arachne", "name": "Arachne", "max": 60, "how": "击败两个难度，20 和 40", "from": [
+        {"calc": "task", "prefix": "KILL_ARACHNE_TIER_", "steps": [20, 40]}]},
+      {"key": "mob_types", "name": "收集生物种类", "max": 35, "how": "每种 1", "unread": "存档中无此项资料"}
+    ]},
+    {"key": "skill", "name": "技能相关", "en": "Skill Related", "aliases": ["skill", "技能相关", "技能任务"], "icon": "TITANIUM_PICKAXE", "tasks": [
+      {"key": "powder", "name": "矿粉", "max": 1942, "how": "三种矿粉的累计获得量，前 60 万每 2,400–2,500 给 1", "about": true, "from": [
+        {"calc": "powder", "path": {"max": ["mining_core.powder_mithril", "mining_core.powder_mithril_total"]}, "rate": 2400, "cap": 12500000, "more": 404},
+        {"calc": "powder", "path": {"max": ["mining_core.powder_gemstone", "mining_core.powder_gemstone_total"]}, "rate": 2500, "cap": 20000000, "more": 404},
+        {"calc": "powder", "path": {"max": ["mining_core.powder_glacite", "mining_core.powder_glacite_total"]}, "rate": 2500, "cap": 20000000, "more": 404}]},
+      {"key": "hotm", "name": "山心", "max": 1175, "how": "1–10 级分别是 35 到 240", "from": [
+        {"calc": "level", "path": {"first": ["skill_tree.experience.mining", "mining_core.experience"]}, "curve": "hotm_xp", "steps": [35, 45, 60, 75, 90, 110, 130, 180, 210, 240]}]},
+      {"key": "cotm", "name": "山心中央技能", "max": 1000, "how": "Core of the Mountain，1–10 级分别是 25 到 200", "zero_if": {"first": ["skill_tree.experience.mining", "mining_core.experience"]}, "from": [
+        {"calc": "steps", "path": {"first": ["skill_tree.nodes.mining.core_of_the_mountain", "mining_core.nodes.special_0"]}, "steps": [25, 35, 50, 65, 75, 100, 125, 150, 175, 200]}]},
+      {"key": "trophy_fish", "name": "奖杯鱼", "max": 1080, "how": "每种鱼铜 4、银 8、金 16、钻石 32", "from": [
+        {"calc": "task", "prefix": "TROPHY_", "ends": {"BRONZE": 4, "SILVER": 8, "GOLD": 16, "DIAMOND": 32}}]},
+      {"key": "hotf", "name": "树心", "max": 725, "how": "1–8 级分别是 35 到 180", "zero_if": "leveling.completed_tasks", "from": [
+        {"calc": "level", "path": "skill_tree.experience.foraging", "curve": "hotf_xp", "steps": [35, 45, 60, 75, 90, 110, 130, 180]}]},
+      {"key": "forest_whispers", "name": "森林低语", "max": 620, "how": "累计获得量，前 60 万每 2,400 给 1，之后越来越慢", "zero_if": "leveling.completed_tasks", "about": true, "from": [
+        {"calc": "powder", "path": {"first": ["foraging_core.whispers.forest.total", {"sum": ["foraging_core.forests_whispers", "foraging_core.forests_whispers_spent"]}]}, "rate": 2400, "cap": 12500000, "more": 370}]},
+      {"key": "desert_whispers", "name": "沙漠低语", "max": 620, "how": "累计获得量，前 60 万每 2,400 给 1，之后越来越慢", "zero_if": "leveling.completed_tasks", "about": true, "from": [
+        {"calc": "powder", "path": "foraging_core.whispers.desert.total", "rate": 2400, "cap": 12500000, "more": 370}]},
+      {"key": "crop_milestones", "name": "作物里程碑", "max": 598, "how": "13 种作物，每个里程碑 1", "zero_if": "garden:", "from": [
+        {"calc": "level", "path": "garden:resources_collected.*", "curve": "crop_milestones", "alias": "crop_ids", "steps": [[46, 1]]}]},
+      {"key": "trophy_frogs", "name": "奖杯蛙", "max": 540, "how": "每种蛙铜 3、银 6、金 12、钻石 24", "from": [
+        {"calc": "task", "prefix": "TROPHY_", "has": ["FROG_", "_JUMPER_", "_HOPPER_"], "ends": {"BRONZE": 3, "SILVER": 6, "GOLD": 12, "DIAMOND": 24}}]},
+      {"key": "chips", "name": "花园芯片", "max": 410, "how": "解锁 1，升到史诗 15，升到传说 25", "zero_if": "leveling.completed_tasks", "about": true, "from": [
+        {"calc": "milestones", "path": "player_data.garden_chips.*", "need": [1, 11, 16], "xp": [1, 15, 25]}]},
+      {"key": "composter", "name": "堆肥机升级", "max": 305, "how": "五种升级，等级越高经验越多", "zero_if": "garden:", "from": [
+        {"calc": "steps", "path": "garden:composter_data.upgrades.*", "steps": [[7, 1], [13, 2], [19, 3], [25, 4]]}]},
+      {"key": "commissions", "name": "委托里程碑", "max": 255, "how": "在矮人矿井完成委托", "zero_if": "objectives.tutorial", "from": [
+        {"calc": "ids", "path": "objectives.tutorial", "prefix": "commission_milestone_reward_skyblock_xp_tier_", "steps": [20, 30, 30, 50, 50, 75]}]},
+      {"key": "cotf", "name": "树心中央技能", "max": 250, "how": "Center of the Forest，1–5 级分别是 25 到 75", "zero_if": "leveling.completed_tasks", "from": [
+        {"calc": "steps", "path": "skill_tree.nodes.foraging.center_of_the_forest", "steps": [25, 35, 50, 65, 75]}]},
+      {"key": "anita", "name": "Anita 商店", "max": 250, "how": "用农业比赛奖牌买双倍掉落和农业上限，每级 10", "zero_if": "jacobs_contest", "from": [
+        {"calc": "count", "path": "jacobs_contest.perks.double_drops", "xp": 10},
+        {"calc": "count", "path": "jacobs_contest.perks.farming_level_cap", "xp": 10}]},
+      {"key": "sowdust", "name": "Sowdust", "max": 250, "how": "累计每 100 万 1；按已投入芯片的数量计算，未使用的部分无数据", "zero_if": "leveling.completed_tasks", "least": true, "from": [
+        {"calc": "spent", "path": "player_data.garden_chips.*", "costs": [100000, 200000, 300000, 400000, 550000, 700000, 850000, 1000000, 1150000, 1300000, 1450000, 1600000, 1750000, 1900000, 2050000, 2200000, 2350000, 2500000, 2650000], "per": 1000000, "xp": 1}]},
+      {"key": "safari_milestones", "name": "Safari 里程碑", "max": 220, "how": "四个区域各 10 级", "from": [
+        {"calc": "task", "prefix": "SAFARI_MILESTONE_", "steps": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]}]},
+      {"key": "nucleus", "name": "Crystal Nucleus", "max": 200, "how": "每次 4，最多 50 次", "zero_if": "leveling", "capped": true, "from": [
+        {"calc": "count", "path": "leveling.completions.NUCLEUS_RUNS", "xp": 4}]},
+      {"key": "garden_level", "name": "花园等级", "max": 140, "how": "每级 10", "zero_if": "garden:", "from": [
+        {"calc": "level", "path": "garden:garden_experience", "curve": [0, 70, 70, 140, 240, 600, 1500, 2000, 2500, 3000, 10000, 10000, 10000, 10000, 10000], "steps": [[1, 0], [15, 10]]}]},
+      {"key": "corpses", "name": "冰川尸体里程碑", "max": 140, "how": "在 Mineshaft 搜刮四种冰冻尸体，7 个里程碑", "zero_if": "leveling.completed_tasks", "from": [
+        {"calc": "together", "path": "glacite_player_data.corpses_looted", "need": [{"lapis": 10}, {"lapis": 25, "umber": 1, "tungsten": 1}, {"lapis": 50, "umber": 5, "tungsten": 5}, {"lapis": 100, "umber": 10, "tungsten": 10, "vanguard": 1}, {"lapis": 250, "umber": 25, "tungsten": 25, "vanguard": 5}, {"lapis": 500, "umber": 50, "tungsten": 50, "vanguard": 10}, {"lapis": 1000, "umber": 100, "tungsten": 100, "vanguard": 20}], "xp": [5, 10, 15, 20, 25, 30, 35]}]},
+      {"key": "visitors", "name": "花园访客里程碑", "max": 138, "how": "接待的访客种类和完成的订单，每个里程碑 3", "zero_if": "garden:", "from": [
+        {"calc": "milestones", "path": "garden:commission_data.unique_npcs_served", "need": [1, 5, 10, 20, 30, 40, 50, 60, 70, 80, 90, 100, 110, 120, 130, 140], "xp": 3},
+        {"calc": "milestones", "path": "garden:commission_data.total_completed", "need": [1, 5, 10, 20, 30, 50, 75, 100, 150, 200, 300, 400, 500, 600, 700, 800, 900, 1000, 1100, 1200, 1300, 1400, 1500, 1600, 1700, 1800, 1950, 2100, 2300, 2500], "xp": 3}]},
+      {"key": "plots", "name": "花园地块", "max": 120, "how": "每解锁一块 5", "zero_if": "garden:", "from": [
+        {"calc": "count", "path": "garden:unlocked_plots_ids", "xp": 5, "as": "len"}]},
+      {"key": "crop_upgrades", "name": "作物升级", "max": 117, "how": "每级 1，用铜币升级", "zero_if": "garden:", "from": [
+        {"calc": "count", "path": "garden:crop_upgrade_levels.*", "xp": 1}]},
+      {"key": "rock", "name": "Rock 里程碑", "max": 100, "retired": true, "how": "累计挖矿数量，5 级各 20", "from": [
+        {"calc": "task", "prefix": "ROCK_MILESTONE_", "xp": 20}]},
+      {"key": "dolphin", "name": "Dolphin 里程碑", "max": 100, "retired": true, "how": "累计钓起海怪数量，5 级各 20", "from": [
+        {"calc": "task", "prefix": "DOLPHIN_MILESTONE_", "xp": 20}]},
+      {"key": "greenhouse", "name": "温室升级", "max": 100, "how": "生长速度 9 级、产量 9 级、地块 2 级，每级 5", "zero_if": "garden:", "from": [
+        {"calc": "steps", "path": "garden:garden_upgrades.GROWTH_SPEED", "steps": [[9, 5]]},
+        {"calc": "steps", "path": "garden:garden_upgrades.YIELD", "steps": [[9, 5]]},
+        {"calc": "steps", "path": "garden:garden_upgrades.PLOT_LIMIT", "steps": [[2, 5]]}]},
+      {"key": "dna", "name": "DNA 分析里程碑", "max": 90, "how": "在温室分析作物，6 个里程碑各 15", "zero_if": "leveling.completed_tasks", "from": [
+        {"calc": "ids", "path": "objectives.tutorial", "prefix": "dna_analysis_rewardskyblock_xp_", "steps": [15, 15, 15, 15, 15, 15]}]},
+      {"key": "tree_gifts", "name": "树木礼物里程碑", "max": 84, "how": "每个 4", "zero_if": "leveling.completed_tasks", "from": [
+        {"calc": "count", "path": "foraging.tree_gifts.milestone_tier_claimed.*", "xp": 4}]},
+      {"key": "fossils", "name": "化石研究", "max": 80, "how": "每种化石捐一次 10", "zero_if": "leveling.completed_tasks", "from": [
+        {"calc": "count", "path": "glacite_player_data.fossils_donated", "xp": 10, "as": "len"}]},
+      {"key": "visitor_upgrades", "name": "访客升级", "max": 55, "how": "访客来得更快 6 级、排队更多 5 级，每级 5", "zero_if": "garden:", "from": [
+        {"calc": "steps", "path": "garden:garden_upgrades.BETTER_ADVERTISING", "steps": [[6, 5]]},
+        {"calc": "steps", "path": "garden:garden_upgrades.MAX_OCCUPANCY", "steps": [[5, 5]]}]},
+      {"key": "hub_fishing", "name": "Hub 海怪", "max": 21, "how": "首次钓起 Hub 的每种海怪", "unread": "存档中无此项资料"},
+      {"key": "ship", "name": "钓鱼船", "max": 35, "how": "零件每个 5，船员每个 10", "unread": "存档中无此项资料"}
+    ]},
+    {"key": "misc", "name": "杂项", "en": "Miscellaneous", "aliases": ["misc", "杂项", "其他"], "icon": "ABIPHONE_X_PLUS", "tasks": [
+      {"key": "attributes", "name": "属性等级", "max": 3250, "how": "融合属性碎片，每升一级 1", "about": true, "from": [
+        {"calc": "attributes", "path": "attributes.stacks.*"}]},
+      {"key": "abiphone", "name": "Abiphone 联系人", "max": 850, "how": "每个联系人 10", "from": [
+        {"calc": "task", "prefix": "ABIPHONE_", "xp": 10}]},
+      {"key": "timecharms", "name": "时光护符", "max": 800, "how": "Rift 里的 8 个 Timecharm，每个 100", "zero_if": "rift", "from": [
+        {"calc": "count", "path": "rift.gallery.secured_trophies", "xp": 100, "as": "len"}]},
+      {"key": "dojo", "name": "道馆腰带", "max": 425, "how": "白带 20 到黑带 150", "from": [
+        {"calc": "task", "prefix": "DOJO_BELT_", "names": {"WHITE": 20, "YELLOW": 30, "GREEN": 50, "BLUE": 75, "BROWN": 100, "BLACK": 150}}]},
+      {"key": "powers", "name": "解锁护符力量", "max": 345, "how": "每块力量石 15", "zero_if": "accessory_bag_storage", "from": [
+        {"calc": "count", "path": "accessory_bag_storage.unlocked_powers", "xp": 15, "as": "len"}]},
+      {"key": "consumables", "name": "一次性消耗品", "max": 317, "how": "Reaper Pepper 每个 10，Metaphysical Serum 每个 5 等", "zero_if": "leveling", "about": true, "from": [
+        {"calc": "count", "path": "player_data.reaper_peppers_eaten", "xp": 10},
+        {"calc": "count", "path": "experimentation.serums_drank", "xp": 5},
+        {"calc": "count", "path": "rift.castle.grubber_stacks", "xp": 5},
+        {"calc": "count", "path": "garden_player_data.larva_consumed", "xp": 5},
+        {"calc": "count", "path": "winter_player_data.refined_jyrre_uses", "xp": 2},
+        {"calc": "count", "path": "events.easter.refined_dark_cacao_truffles", "xp": 2}]},
+      {"key": "harp", "name": "竖琴", "max": 236, "how": "Melody 的歌，每首完成 50%、70%、80%、90% 都有", "from": [
+        {"calc": "task", "prefix": "SONG_HYMN_JOY_", "names": {"50": 1, "70": 1, "80": 1, "90": 1, "100": 0}},
+        {"calc": "task", "prefix": "SONG_FRERE_JACQUES_", "names": {"50": 1, "70": 1, "80": 1, "90": 1, "100": 0}},
+        {"calc": "task", "prefix": "SONG_AMAZING_GRACE_", "names": {"50": 1, "70": 1, "80": 1, "90": 1, "100": 0}},
+        {"calc": "task", "prefix": "SONG_BRAHMS_", "names": {"50": 2, "70": 2, "80": 2, "90": 2, "100": 0}},
+        {"calc": "task", "prefix": "SONG_HAPPY_BIRTHDAY_", "names": {"50": 2, "70": 2, "80": 2, "90": 2, "100": 0}},
+        {"calc": "task", "prefix": "SONG_GREENSLEEVES_", "names": {"50": 2, "70": 2, "80": 2, "90": 2, "100": 0}},
+        {"calc": "task", "prefix": "SONG_JEOPARDY_", "names": {"50": 4, "70": 4, "80": 4, "90": 4, "100": 0}},
+        {"calc": "task", "prefix": "SONG_MINUET_", "names": {"50": 4, "70": 4, "80": 4, "90": 4, "100": 0}},
+        {"calc": "task", "prefix": "SONG_JOY_WORLD_", "names": {"50": 4, "70": 4, "80": 4, "90": 4, "100": 0}},
+        {"calc": "task", "prefix": "SONG_PURE_IMAGINATION_", "names": {"50": 7, "70": 7, "80": 7, "90": 7, "100": 0}},
+        {"calc": "task", "prefix": "SONG_VIE_EN_ROSE_", "names": {"50": 7, "70": 7, "80": 7, "90": 7, "100": 0}},
+        {"calc": "task", "prefix": "SONG_FIRE_AND_FLAMES_", "names": {"50": 12, "70": 12, "80": 12, "90": 12, "100": 0}},
+        {"calc": "task", "prefix": "SONG_PACHELBEL_", "names": {"50": 12, "70": 12, "80": 12, "90": 12, "100": 0}}]},
+      {"key": "bag_slots", "name": "护符袋扩容", "max": 198, "retired": true, "how": "每次升级 2", "zero_if": "accessory_bag_storage", "from": [
+        {"calc": "count", "path": "accessory_bag_storage.bag_upgrades_purchased", "xp": 2}]},
+      {"key": "community", "name": "社区商店", "max": 120, "how": "岛屿大小、Minion 位、访客和零用钱，每级 10", "from": [
+        {"calc": "task", "prefix": "UPGRADE_", "xp": 10}]},
+      {"key": "personal_bank", "name": "个人银行", "max": 110, "how": "II、III、IV 级分别是 25、35、50", "from": [
+        {"calc": "task", "prefix": "PERSONAL_BANK_", "steps": [25, 35, 50]}]},
+      {"key": "taming", "name": "驯服上限", "max": 100, "how": "将满级宠物交给 George，每种 10", "zero_if": "leveling.completed_tasks", "from": [
+        {"calc": "count", "path": "pets_data.pet_care.pet_types_sacrificed", "xp": 10, "as": "len"}]},
+      {"key": "reputation", "name": "阵营声望", "max": 150, "how": "法师和野蛮人各 75，按声望阶段给", "from": [
+        {"calc": "task", "prefix": "MAGES_", "names": {"FRIENDLY": 5, "TRUSTED": 10, "HONORED": 20, "HERO": 40}},
+        {"calc": "task", "prefix": "BARBARIANS_", "names": {"FRIENDLY": 5, "TRUSTED": 10, "HONORED": 20, "HERO": 40}}]},
+      {"key": "hootie", "name": "Hootie 升级", "max": 65, "how": "糖果位和金币里程碑", "unread": "存档中无此项资料"},
+      {"key": "relays", "name": "修复信号塔", "max": 45, "how": "每座 5", "zero_if": "leveling.completed_tasks", "from": [
+        {"calc": "count", "path": "nether_island_player_data.abiphone.operator_chip.repaired_index", "xp": 5, "add": 1}]},
+      {"key": "fish_family", "name": "Fish Family", "max": 45, "how": "每条 3", "zero_if": "leveling.completed_tasks", "from": [
+        {"calc": "count", "path": "foraging.fish_family", "xp": 3, "as": "len"}]},
+      {"key": "exports", "name": "Carrolyn 出口作物", "max": 40, "how": "每种 5", "from": [
+        {"calc": "task", "prefix": "CARROLYN_EXPORT_CROP_", "xp": 5}]},
+      {"key": "starlyn", "name": "Starlyn 姐妹", "max": 40, "how": "每级 5", "unread": "存档中无此项资料"},
+      {"key": "beacon", "name": "信标等级", "max": 40, "how": "每级 5", "unread": "存档中无此项资料"}
+    ]},
+    {"key": "story", "name": "剧情", "en": "Story", "aliases": ["story", "剧情", "故事"], "icon": "SKYBLOCK_MENU", "tasks": [
+      {"key": "chapters", "name": "剧情章节", "max": 670, "how": "七个岛共 38 章，每章 5 到 35；资料里只有 Moonglade Marsh", "zero_if": "leveling.completed_tasks", "least": true, "from": [
+        {"calc": "steps", "path": "foraging.hina.tasks.tier_claimed", "steps": [5, 10, 15, 20, 25, 30, 35]}]},
+      {"key": "rift_guide", "name": "Rift 指南", "max": 360, "how": "Rift 指南里的 120 个目标，每个 3", "zero_if": "leveling.completed_tasks", "from": [
+        {"calc": "count", "path": "objectives.*.status", "xp": 3, "is": "COMPLETE", "keys": "rift_", "skip": ["rift_get_inside_necklace"]}]},
+      {"key": "objectives", "name": "完成任务目标", "max": 245, "how": "跟着游戏里的任务提示走，每个 5", "from": [
+        {"calc": "task", "prefix": "OBJECTIVE_", "xp": 5}]}
+    ]}
+  ]
+}

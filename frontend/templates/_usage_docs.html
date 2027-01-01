@@ -1,0 +1,196 @@
+{# 后台「使用说明」页的正文片段，写给管理员；玩家的说明在 _public_docs.html。每个 section 会自动出现在目录和 Ctrl+K 搜索里；页面操作以界面上的说明为准，这里只写规则和限制。 #}
+
+<section class="section" id="doc-quick">
+<header><h2>快速开始</h2></header>
+<p>这份说明只有登录后台的管理员能看到。玩家在对外网站看到的是另一份「使用说明」，只写怎么查询和订阅，超级管理员可以在「网站内容」里决定是否公开。</p>
+<h3>各程序怎么配合</h3>
+<p>机器人程序（<code>qqbot-bot</code>）负责回复消息和定时任务，管理后台（<code>qqbot-web</code>）就是你现在看到的网页。使用 QQ 时，另外需要 NeroNet、NapCat 等程序登录 QQ。「概览」顶部显示每一环是否正常，哪一环断开，后面的都收不到消息。</p>
+<p>后台自己不能发送聊天消息。发送通知、执行任务、重启机器人都是先排队，再由机器人在几秒到 30 秒内完成。</p>
+<h3>图片卡片</h3>
+<p>查询结果默认用图片回复，在「卡片外观」里可以换字体、关闭物品图标，或者改成全部用文字。玩家在指令最后加「文字」可以得到文字版。图片生成或发送失败时会自动改发文字。头像右下角的圆点是在线状态：绿色在线，红色离线，灰色看不到。</p>
+<h3>修改后多久生效</h3>
+<div class="table raw"><table><tr><th>修改内容</th><th>生效时间</th></tr>
+<tr><td>指令名称、别名、回复文案</td><td>约 2 秒</td></tr><tr><td>自定义指令</td><td>约 10 秒</td></tr><tr><td>QQ 用户和群的权限</td><td>约 20 秒</td></tr><tr><td>设置</td><td>最多 60 秒，标有「重启机器人后生效」的除外</td></tr><tr><td>订阅、监控、通知</td><td>立即</td></tr></table></div>
+<h3>操作技巧</h3>
+<ul><li>按 <kbd>Ctrl K</kbd> 搜索页面、设置、指令和回复文案，回车直接打开。</li><li>点表格里的一行就能编辑。</li><li>数值可以写 <code>20K</code>、<code>1.5M</code>、<code>2B</code>。</li><li>时间都是 {{ zone_name() }}，可以在「设置」的「时区」修改。鼠标停在「3 分钟前」上可以看到完整时间。</li></ul>
+</section>
+
+<section class="section" id="doc-platforms">
+<header><h2>连接聊天平台</h2></header>
+<p>平台在服务器的 <code>.env</code> 里设置，修改后要重启机器人。可以同时使用几种，共用一个后台。</p>
+<div class="table raw"><table><tr><th>平台</th><th>要填写的设置</th></tr>
+<tr><td>QQ</td><td><code>ONEBOT_V11_WS_URLS</code>、<code>ONEBOT_V11_ACCESS_TOKEN</code>。不使用 QQ 时设置 <code>QQ_ENABLED=false</code></td></tr>
+<tr><td>Discord</td><td><code>DISCORD_TOKEN</code>，并在服务器安装 <code>discord.py</code>。中国大陆的服务器还要填写 <code>DISCORD_PROXY</code></td></tr>
+<tr><td>AstrBot 和其他框架</td><td><code>BRIDGE_TOKEN</code>，内容是自己定的一段随机文字，在 AstrBot 的插件里填写相同的内容</td></tr></table></div>
+<p>完整步骤见项目里的 <code>docs/接入其他平台.md</code>。同一个 Discord 机器人只选一种方式接入，否则会回复两次。</p>
+<h3>编号</h3>
+<ul><li>后台里写着「QQ 号」「群号」的地方，也可以填写其他平台的编号。QQ 不超过 12 位，Discord 是 17 到 19 位，通过 AstrBot 等框架接入的是 20 位。</li><li>不知道编号时，让对方先给机器人发一条消息，再到「QQ 用户」或「群聊」查看。</li><li>Discord 的一个频道算一个群。</li><li>好友申请和加群申请只适用于 QQ。</li></ul>
+</section>
+
+<section class="section" id="doc-access">
+<header><h2>谁能使用机器人</h2></header>
+<p>收到消息后按下面的顺序判断。被拒绝时机器人不会有任何回复。</p>
+<ol><li>群在黑名单里：对所有人都不回复，包括超级管理员。</li><li>超级管理员：放行。</li><li>QQ 在黑名单里：完全不理，也不发任何提示。他想用指令时会私聊告诉超级管理员，可以在「设置」或用 <code>/qqadmin ban notify off</code> 关闭。</li><li>设置里的群聊或私聊设为「仅白名单」：只回复白名单里的群或 QQ，机器人管理员不受限制。</li><li>群关闭了对应功能：不回复，机器人管理员不受限制。</li></ol>
+<h3>超级管理员</h3>
+<p>只能在服务器 <code>.env</code> 的 <code>SUPERUSERS</code> 里设置，格式是 JSON 数组，如 <code>["10001"]</code>，其他平台填写上一节说明的编号。聊天指令和后台都不能添加、降权或加入黑名单。</p>
+<h3>用户和群从哪里来</h3>
+<p>机器人收到消息就会记录对方的 QQ 和群号，被拒绝的也会记录，所以可以先让对方发一条消息，再到「QQ 用户」或「群聊」里设置。</p>
+</section>
+
+<section class="section" id="doc-custom">
+<header><h2>自定义指令</h2></header>
+<h3>缩写</h3>
+<p>把触发词换成一条内置指令。例如触发词 <code>查</code>、内容 <code>/sb {args}</code>，发送 <code>查 steve</code> 就等于 <code>/sb steve</code>。没有写 <code>{args}</code> 时，后面的文字会自动加到末尾。原指令的权限和功能开关照常起作用。</p>
+<h3>固定回复</h3>
+<p>直接回复一段文字，最长 4000 字符。可以使用：</p>
+<ul><li><code>{args}</code> 或 <code>{target}</code>：触发词后面的文字</li><li><code>{qq}</code> 或 <code>{user}</code>：发送者的 QQ</li><li><code>{group}</code>：群号，私聊时为空</li><li><code>{time}</code>、<code>{date}</code>：当前时间和日期（后台设置的时区）</li></ul>
+<h3>限制</h3>
+<ul><li>触发词不能和内置指令或别名相同。</li><li>缩写只能指向内置指令，不能指向另一个自定义指令。</li><li>内置指令改名后，指向旧名称的缩写要一起修改。</li><li>管理员也可以在 QQ 里用 <code>/customcmd</code> 管理。</li></ul>
+</section>
+
+<section class="section" id="doc-outputs">
+<header><h2>回复文案</h2></header>
+<p>「回复文案」改的是机器人回复的文字和排版；指令叫什么、有哪些别名，在「指令管理」里改。更新推送的版式也在这里改，搜索 <code>update.push</code>。查询结果平时用图片回复，图片的版式不能在这里改。</p>
+<h3>语法</h3>
+<div class="table raw"><table>
+      <tr><th>语法</th><th>写法</th><th>说明</th></tr>
+      <tr><td>输出变量</td><td><code>{{ '{{' }} 变量名 {{ '}}' }}</code> / <code>{{ '{{' }} obj.field {{ '}}' }}</code></td><td>变量名区分大小写；对象/列表可直接点号访问；变量不存在会在保存/预览时报“未定义变量”错误，不会静默输出空白。</td></tr>
+      <tr><td>过滤器</td><td><code>{{ '{{' }} value|num(2) {{ '}}' }}</code></td><td>管道符串联，可连续使用：<code>{{ '{{' }} name|upper {{ '}}' }}</code>、<code>{{ '{{' }} x|default('—') {{ '}}' }}</code>。过滤器列表见下表。</td></tr>
+      <tr><td>循环</td><td><code>{{ '{%' }} for it in items {{ '%}' }}…{{ '{%' }} endfor {{ '%}' }}</code></td><td>循环内可用 <code>loop.index</code>（从 1 开始）、<code>loop.index0</code>、<code>loop.first</code>、<code>loop.last</code>、<code>loop.length</code>；支持嵌套循环（如 <code>specials</code>、<code>items</code>）。</td></tr>
+      <tr><td>条件</td><td><code>{{ '{%' }} if cond {{ '%}' }}…{{ '{%' }} elif … {{ '%}' }}…{{ '{%' }} else {{ '%}' }}…{{ '{%' }} endif {{ '%}' }}</code></td><td>支持 <code>not</code>、<code>and</code>、<code>or</code>、<code>==</code>、<code>!=</code>、<code>&gt;</code>、<code>&lt;</code>、<code>in</code>、<code>is none</code>、<code>is not none</code>。<b>注意：</b>数字 0 / 空字符串 / 空列表在布尔判断中为假，数值是否“已提供”请用 <code>is not none</code> 判断。</td></tr>
+      <tr><td>空白控制</td><td><code>{{ '{%-' }} if x {{ '-%}' }}</code></td><td>在标签内加 <code>-</code> 可去掉相邻空白/换行；默认模板中大量使用“行尾条件标签”避免多余空行。自行改写时建议先预览再保存。</td></tr>
+      <tr><td>注释</td><td><code>{{ '{#' }} 这是注释 #}</code></td><td>注释不会输出，可用于临时禁用一段模板。</td></tr>
+      <tr><td>子模板拼接</td><td>部分模板使用预渲染的 <code>lines</code> / <code>rules_text</code> 变量</td><td>例如 <code>monitor.list</code> 的每条规则由 <code>monitor.rule</code> 模板渲染后拼成 <code>rules_text</code>；要改单条样式请同时编辑对应子模板（<code>monitor.rule</code>、<code>sub.item</code>、<code>sub.event_item</code>、<code>qqadmin.*_item</code>、<code>customcmd.item</code> 等）。</td></tr>
+    </table></div>
+    <h3>过滤器</h3>
+    <div class="table raw"><table>
+      <tr><th>过滤器</th><th>示例</th><th>结果 / 说明</th></tr>
+      <tr><td><code>num</code></td><td><code>{{ '{{' }} 123456789|num {{ '}}' }}</code>、<code>{{ '{{' }} x|num(1) {{ '}}' }}</code></td><td>金币/SkyBlock 数值缩写：123.46M；数字越大用 K/M/B；<code>null</code> 显示“未知”；可选小数位数（默认 2）。</td></tr>
+      <tr><td><code>comma</code></td><td><code>{{ '{{' }} 663269|comma {{ '}}' }}</code></td><td>千分位整数：663,269（用于票数、击杀数、收藏数等精确计数）。</td></tr>
+      <tr><td><code>pct</code></td><td><code>{{ '{{' }} 69.6|pct(1) {{ '}}' }}</code></td><td>百分比文本：69.6%（默认 1 位小数）。</td></tr>
+      <tr><td><code>time</code></td><td><code>{{ '{{' }} dt|time {{ '}}' }}</code>、<code>{{ '{{' }} dt|time('%Y-%m-%d') {{ '}}' }}</code></td><td>时间统一换算为后台设置的时区（无时区值按 UTC 处理）。</td></tr>
+      <tr><td><code>clip</code></td><td><code>{{ '{{' }} text|clip(80) {{ '}}' }}</code></td><td>超出长度截断并加省略号，避免超长消息。</td></tr>
+      <tr><td>内置安全过滤器</td><td><code>default</code> / <code>join</code> / <code>length</code> / <code>upper</code> / <code>lower</code> / <code>replace</code> / <code>trim</code> / <code>round</code> / <code>int</code> / <code>string</code> / <code>abs</code> / <code>first</code> / <code>last</code> / <code>reverse</code> / <code>sort</code> / <code>format</code></td><td>例：<code>{{ '{{' }} skills|length {{ '}}' }}</code>、<code>{{ '{{' }} '%+.2f'|format(change_pct) {{ '}}' }}</code>、<code>{{ '{{' }} list|join('、') {{ '}}' }}</code>。</td></tr>
+    </table></div>
+    
+<h3>示例</h3>
+{% raw %}<pre># 1) 精简 /ping 回复
+已收到 ping ✅ 链路正常（{{ scene }}）
+
+# 2) 改写 /sb 概览页头部（保持其余内容不变时，基于默认模板修改即可）
+✨ {{ player }} 的 SkyBlock 档案（{{ profile_name }}）
+等级 {{ sb_level }}{% if sb_progress is not none %} · 进度 {{ sb_progress }}%{% endif %}
+金币 {{ purse|num }} · 银行 {{ bank|num }}
+
+# 3) /mayor 结果：仅高亮领先者并附下一位特殊市长
+📊 {{ election_year }} 年选举（{{ election_status_text }}）
+{% for c in candidates %}  {{ c.rank }}. {{ c.name }} — {{ c.votes_text }} 票（{{ c.pct_text }}）{% if c.is_leader %} 👑{% endif %}
+{% endfor %}{% if next_special %}下一位特殊市长：{{ next_special.name }}（{{ next_special.open_text }} 出现）{% endif %}
+
+# 4) 选举推送：无部长时显示替代文案
+{% if minister %}部长：{{ minister.name }}（{{ minister.perk_name }}）{% else %}本任期无部长{% endif %}</pre>{% endraw %}
+<h3>限制和出错时的处理</h3>
+<ul><li>最长 12000 字符，不能为空。模板只能使用右侧列出的变量和上面的过滤器，不能执行代码或读写文件。</li><li>保存前会用示例数据检查，有错误时不会保存。</li><li>真实数据导致出错时，机器人这一次改用默认文案，并在日志里记录 <code>output_render_failed_fallback_default</code>。保存后没有变化时可以查这条日志。</li><li>真实数据里有些值可能为空，用 <code>{{ '{%' }} if x is not none {{ '%}' }}</code> 或 <code>|default('')</code> 处理。</li><li>太长的消息会被截断：/sb 约 3900 字，通知约 1800 字，订阅反馈约 1900 字。</li></ul>
+</section>
+
+<section class="section" id="doc-subs">
+<header><h2>更新订阅</h2></header>
+<p>在「更新订阅」里点「订阅」，选要通知的群就可以了。推送内容和检查间隔在「更多选项」里，一般不用改。用户在网站上自己加的订阅只推送给他本人，单独放在页面下方。</p>
+<p>添加订阅时先记录现有内容，不会推送旧消息，之后只推送新出现的内容。同一条更新不会重复推送，重启后也一样。</p>
+<div class="table raw"><table><tr><th>来源</th><th>内容</th><th>说明</th></tr>
+<tr><td>SkyBlock 更新</td><td>官方更新和新闻</td><td>官方接口只有标题、日期和链接，没有正文。Alpha 更新按标题判断。</td></tr>
+<tr><td>Hypixel 服务器状态</td><td>事故、维护、状态变化</td><td>默认每 10 分钟检查。</td></tr>
+<tr><td>Minecraft Java 版</td><td>正式版、快照、预发布、RC</td><td>更新说明是英文节选，不是翻译。</td></tr>
+<tr><td>Modrinth</td><td>项目的新版本、更新日志和标签变化</td><td>需要填项目网址、ID 或 slug。</td></tr>
+<tr><td>GitHub</td><td>Release 和预发布</td><td>没有设置 GitHub Token 时每小时只能请求 60 次，容易失败；设置后是 5000 次。</td></tr></table></div>
+<p>当天流量超过设置的上限后，后台检查会暂停到第二天，手动查询不受影响。</p>
+</section>
+
+<section class="section" id="doc-monitor">
+<header><h2>价格监控</h2></header>
+<ul><li>集市可以监控买卖价、挂单数量、成交量和 24 小时涨跌幅；拍卖行监控一口价最低价。</li><li>提醒之后会进入冷却时间，期间不会重复提醒。</li><li>「立即检查」会真的请求一次价格，达到条件时也会发出提醒。</li><li>涨跌幅需要机器人先积累 24 小时的价格记录。</li><li>QQ 里的 <code>/monitor</code> 和后台使用同一份数据，拍卖行的星级、重铸、附魔等筛选条件要在 QQ 里设置。</li></ul>
+</section>
+
+<section class="section" id="doc-mayor">
+<header><h2>市长和特殊市长</h2></header>
+<h3>QQ 指令</h3>
+<ul>
+      <li><code>/mayor</code>（别名 <code>市长</code>、<code>选举</code>）：显示当前市长、Perks、Minister、当前任期截止时间；进行中选举的全部候选人得票数/占比（按票数降序）；下一位特殊市长是谁与出现/就任时间。</li>
+      <li><code>/sm</code>（别名 <code>特殊市长</code>、<code>特殊选举</code>）：特殊市长轮换规则与接下来 4 位特殊市长（含正在参选的特殊年）的选举开始/结束时间、任期与主题说明。<b>不调用外部 API，不消耗流量。</b></li>
+      <li><code>/mayor notify on</code>、<code>/mayor notify off</code>：新市长当选时要不要通知<b>当前群</b>（私聊则为当前私聊）；<code>/mayor notify status</code> 查看现在有没有开启。</li>
+      <li>权限：群内修改推送开关需发送者为<b>群主/群管理员</b>或<b>机器人管理员</b>；私聊仅能控制自己的私聊订阅；查询 /mayor /sm 受群 <code>skyblock</code> 功能开关限制（管理员豁免）。</li>
+    </ul>
+<h3>特殊市长规则</h3>
+<ul>
+      <li>每个 SkyBlock 年（124 现实小时≈5天4小时）举行一次选举；投票期从 <b>Late Summer 27</b> 开始，到次年 <b>Late Spring 27</b> 结束（约 93 小时）。</li>
+      <li><b>每 8 个 SkyBlock 年</b>（举行选举的年份能被 8 整除）会有一位特殊市长候选人参选：顺序固定 <b>Scorpius → Derpy → Jerry</b>，每 24 年循环一次（Year 96 为 Scorpius 起，每 8 年一位）。</li>
+      <li>特殊市长作为候选人出场，<b>是否当选取决于玩家投票</b>；任期内无 Minister。其 Perk 以游戏内实际为准，/mayor 会显示 API 返回的真实 Perk。</li>
+      <li>历史例外：Year 128 的 Derpy 席位被一次性候选人 <b>Dante</b> 取代；Year 464 被 <b>Aura</b> 取代。她们不再出现在后续循环中。</li>
+      <li>时间说明：按官方锚点（Year 534 Late Summer 27 00:00 = 2026-12-28 10:15 UTC+8）与 1 SkyBlock 日=20 分钟换算，预测误差通常仅数分钟；可能因官方调整或特殊市长 Perk 略有变化，以游戏内公告为准。</li>
+    </ul>
+<h3>当选推送</h3>
+<p>机器人定时检查选举结果，第一次运行只记录当前市长，不推送。市长变化时，给每个启用的目标发送一次。检查间隔在「设置」里修改，重启机器人后生效。关闭总开关后不再检查和推送，<code>/mayor</code> 仍可查询。</p>
+</section>
+
+<section class="section" id="doc-notify">
+<header><h2>通知</h2></header>
+<p>监控提醒、更新推送、市长推送和测试消息都会出现在「通知记录」里，同一件事对同一个目标只发送一次。</p>
+<p>发送失败时会自动重试，默认最多 3 次，间隔逐次变长。仍然失败的会标为「失败」。多数是平台断开或 QQ 掉线造成的，恢复后点「重发全部失败」即可。</p>
+</section>
+
+<section class="section" id="doc-data">
+<header><h2>数据来源和 SkyCrypt</h2></header>
+<ul><li>玩家、存档、集市、拍卖行、新闻和在线人数来自 Hypixel 官方接口；没有的数据显示「未知」或「未解锁」，不会当成 0。</li><li>UUID 和曾用名来自 Mojang 和 laby.net。</li><li>总资产按 SkyHelper 公开的价格表计算。</li><li>更新订阅来自 Modrinth、GitHub、Mojang 和 Hypixel 状态页。</li></ul>
+<p>本项目和 Hypixel、Mojang、Microsoft、SkyCrypt 没有官方关联。NeroNet 只限个人非商业使用。</p>
+<h3>SkyCrypt</h3>
+<p>SkyCrypt 只作为备用，Hypixel 查询失败时使用。它只提供自己缓存过的玩家，所以数据可能有延迟，没有缓存时会查询失败。密钥需要登录 <a href="https://sky.shiiyu.moe" target="_blank" rel="noopener noreferrer">sky.shiiyu.moe</a> 后在 Dashboard 申请，由人工审核。按它的规定，不能批量查询或持续追踪玩家。</p>
+</section>
+
+<section class="section" id="doc-settings">
+<header><h2>设置和密钥</h2></header>
+<ul><li>在后台保存的设置优先于服务器的 <code>.env</code>，但不会改动 <code>.env</code> 文件。「恢复默认」会清除后台保存的值，重新使用 <code>.env</code> 或程序默认值。</li><li>密钥只有超级管理员能查看和修改，查看会记入操作记录，记录里不会有密钥内容。</li><li>定时任务的间隔也可以在「定时任务」里直接修改，几秒内生效，重启后仍然保留。</li><li>不要把密钥发到聊天里，也不要提交到 Git。</li></ul>
+</section>
+
+<section class="section" id="doc-db">
+<header><h2>备份和恢复</h2></header>
+<ul><li>备份保存在服务器的备份目录，生成后会自动检查是否完整。</li><li>恢复前会先自动备份当前数据，恢复错了还可以换回来。恢复后请重启机器人和后台。</li><li>清理只删除超过保留天数的记录，不会删除等待发送的通知。</li><li>机器人运行时，不要用其他工具直接替换数据库文件。</li></ul>
+</section>
+
+<section class="section" id="doc-public">
+<header><h2>开放给所有人</h2></header>
+<h3>三种身份</h3>
+<div class="table raw"><table><tr><th>身份</th><th>能看到什么</th></tr><tr><td>访客</td><td>使用说明和指令列表</td></tr><tr><td>普通用户</td><td>另外可以绑定账号、管理自己的订阅和监控、测试推送</td></tr><tr><td>管理员</td><td>登录后直接进入完整的后台</td></tr></table></div>
+<p>访客和普通用户看到哪些栏目，在「网站内容」里设置。隐藏栏目后，对应的接口也会关闭。普通用户和管理员的账号分开保存，普通账号没有办法升级成管理员。</p>
+<h3>绑定 QQ</h3>
+<p>普通用户必须用自己的 QQ 把验证码发给机器人，才能绑定。订阅和监控只能推送到绑定的 QQ，不能填别人的号码或群。</p>
+<h3>对外开放前要做的事</h3>
+<ol><li>准备域名和 HTTPS 证书。服务器在中国大陆时，域名需要先完成 ICP 备案。</li><li>用 Nginx 或 Caddy 做反向代理，配置示例在 <code>docs/部署说明.md</code>。不要把 8080 端口直接开放到公网。</li><li>在「设置」里填写「管理员允许的 IP」。填写后，别人即使知道管理员密码也不能从其他地方登录。通过 SSH 隧道访问始终允许。</li><li>打开「安全」页，确认「你现在的 IP」是自己的真实 IP，而不是 127.0.0.1。</li></ol>
+</section>
+
+<section class="section" id="doc-security">
+<header><h2>安全和记录</h2></header>
+<h3>登录保护</h3>
+<ul><li>连续输错密码会锁定。锁定按账号和 IP 一起计算，别人故意输错不会把你锁在外面。</li><li>同一 IP 失败太多次会自动封禁 24 小时，在「安全」页可以提前解除。</li><li>服务器本机和 SSH 隧道不会被封禁，任何时候都可以从这里进入后台。</li><li>登录状态保存在服务器上。修改密码、停用账号后，相关设备会立即退出。</li></ul>
+<h3>两种记录</h3>
+<ul><li>「访问记录」：谁在什么时间、用什么 IP 和设备访问了什么。没有登录的记为访客。</li><li>「操作记录」：谁改了什么，包括管理员、普通用户和 QQ 指令，修改设置和停用用户都会写明修改前后的内容。</li></ul>
+<p>保留天数在「设置」的「登录安全」里修改。只读账号看不到用户的 IP 和设备。</p>
+<h3>停用用户</h3>
+<p>在「网站用户」里停用账号后，对方立即退出，也不能再登录。如果还要让机器人不回复他、不再推送，请勾选「同时封禁绑定的 QQ」。</p>
+</section>
+
+<section class="section" id="doc-accounts">
+<header><h2>后台账号</h2></header>
+<div class="table raw"><table><tr><th>角色</th><th>可以做什么</th></tr><tr><td>只读用户</td><td>查看所有页面、查询玩家、检查数据库</td></tr><tr><td>管理员</td><td>另外可以管理指令、文案、订阅、监控、通知、用户、群、绑定、定时任务、备份和缓存</td></tr><tr><td>超级管理员</td><td>另外可以修改设置和密钥、恢复和清理数据、重启程序、管理后台账号</td></tr></table></div>
+<ul><li>管理员的登录有效期是 24 小时，换设备或浏览器更新后需要重新登录。</li><li>停用账号后立即无法访问。至少要保留一个可以登录的超级管理员。</li><li>这些账号只用于管理后台。在网站上注册的人在「网站用户」里管理。</li></ul>
+</section>
+
+<section class="section" id="doc-faq">
+<header><h2>常见问题</h2></header>
+<details><summary>机器人完全不回复</summary><p>先看「概览」顶部哪一环断开。都正常时，检查对方是否被封禁、群是否在黑名单、群聊或私聊是否设为「仅白名单」、群里是否关闭了这个功能。还可以在「指令管理」里点「测试一条消息」，看看消息会被识别成什么。仍然找不到原因时，在服务器执行 <code>journalctl -u qqbot-bot -n 100</code>。</p></details>
+<details><summary>提示没有权限</summary><p>确认发送者的 QQ（不是机器人的 QQ）写在 <code>SUPERUSERS</code> 里，或在「QQ 用户」里设为机器人管理员。修改后等 20 秒再试。</p></details>
+<details><summary>总资产和 SkyCrypt 网站不一样</summary><p>两边的价格更新时间、计入的容器和博物馆物品不同，有差异是正常的。可以在「玩家查询」里同时查 SkyCrypt 来对照。</p></details>
+<details><summary>SkyCrypt 提示没有缓存或密钥无效</summary><p>没有缓存时，先在 sky.shiiyu.moe 打开一次该玩家的页面再试。密钥无效时，到 SkyCrypt 的 Dashboard 确认后重新保存，再点「测试是否可用」。</p></details>
+<details><summary>GitHub 订阅返回 403</summary><p>请求次数用完了。在「设置」里填写 GitHub Token，只需要读取公开仓库的权限。</p></details>
+<details><summary>提交了操作但没有变化</summary><p>操作由机器人执行，通常 5 到 30 秒完成。在「定时任务」的操作记录里可以看到结果。机器人没有运行时，操作会等到它恢复后再执行。</p></details>
+<details><summary>提示 CSRF 校验失败</summary><p>刷新页面再试，仍然不行就重新登录。</p></details>
+</section>

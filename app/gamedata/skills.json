@@ -1,0 +1,32 @@
+{
+  "_说明": "技能名称、上限和经验表。机器人每天会读取 Hypixel 官方的技能资料，官方有的上限、经验和新技能会自动覆盖这里；中文名在这里改。unlock 是要玩家自己解锁的等级上限：base 是一开始的上限，path 是存档里已经解锁几级的位置（没有写时和经验在一起），bought 是存档里读不到的级数。xp 是每一级需要的经验（不是累计）。",
+  "xp": [50, 125, 200, 300, 500, 750, 1000, 1500, 2000, 3500, 5000, 7500, 10000, 15000, 20000, 30000, 50000, 75000, 100000, 200000, 300000, 400000, 500000, 600000, 700000, 800000, 900000, 1000000, 1100000, 1200000, 1300000, 1400000, 1500000, 1600000, 1700000, 1800000, 1900000, 2000000, 2100000, 2200000, 2300000, 2400000, 2500000, 2600000, 2750000, 2900000, 3100000, 3400000, 3700000, 4000000, 4300000, 4600000, 4900000, 5200000, 5500000, 5800000, 6100000, 6400000, 6700000, 7000000],
+  "xp_runecrafting": [50, 100, 125, 160, 200, 250, 315, 400, 500, 625, 785, 1000, 1250, 1600, 2000, 2465, 3125, 4000, 5000, 6200, 7800, 9800, 12200, 15300, 19050],
+  "xp_social": [50, 100, 150, 250, 500, 750, 1000, 1250, 1500, 2000, 2500, 3000, 3750, 4500, 6000, 8000, 10000, 12500, 15000, 20000, 25000, 30000, 35000, 40000, 50000],
+  "skills": {
+    "SKILL_FARMING": {"name": "农业 Farming", "cap": 60, "icon": "GOLD_HOE", "unlock": {"base": 50, "bought": 0, "path": "jacobs_contest.perks.farming_level_cap"}},
+    "SKILL_MINING": {"name": "挖矿 Mining", "cap": 60, "icon": "STONE_PICKAXE"},
+    "SKILL_COMBAT": {"name": "战斗 Combat", "cap": 60, "icon": "STONE_SWORD"},
+    "SKILL_FORAGING": {"name": "伐木 Foraging", "cap": 57, "icon": "SAPLING", "unlock": {"base": 50, "bought": 4}},
+    "SKILL_FISHING": {"name": "钓鱼 Fishing", "cap": 50, "icon": "FISHING_ROD"},
+    "SKILL_ENCHANTING": {"name": "附魔 Enchanting", "cap": 60, "icon": "ENCHANTMENT_TABLE"},
+    "SKILL_ALCHEMY": {"name": "炼金 Alchemy", "cap": 50, "icon": "BREWING_STAND_ITEM"},
+    "SKILL_TAMING": {"name": "驯服 Taming", "cap": 60, "icon": "MONSTER_EGG", "unlock": {"base": 50, "bought": 0, "path": "pets_data.pet_care.pet_types_sacrificed"}},
+    "SKILL_CARPENTRY": {"name": "木工 Carpentry", "cap": 50, "icon": "WORKBENCH"},
+    "SKILL_RUNECRAFTING": {
+      "name": "符文 Runecrafting",
+      "cap": 25,
+      "icon": "MAGMA_CREAM",
+      "xp": "xp_runecrafting",
+      "average": false
+    },
+    "SKILL_SOCIAL": {
+      "name": "社交 Social",
+      "cap": 25,
+      "icon": "CAKE",
+      "xp": "xp_social",
+      "average": false
+    },
+    "SKILL_HUNTING": {"name": "狩猎 Hunting", "cap": 50, "icon": "LEASH"}
+  }
+}

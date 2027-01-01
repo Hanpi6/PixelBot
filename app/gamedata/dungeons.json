@@ -1,0 +1,53 @@
+{
+  "_说明": "地牢经验、职业和 RTCA（职业平均 50 还要打几把）的计算参数。xp 是每一级需要的经验；50 级以后每 overflow 经验算一级溢出等级。",
+  "xp": [50, 75, 110, 160, 230, 330, 470, 670, 950, 1340, 1890, 2665, 3760, 5260, 7380, 10300, 14400, 20000, 27600, 38000, 52500, 71500, 97000, 132000, 180000, 243000, 328000, 445000, 600000, 800000, 1065000, 1410000, 1900000, 2500000, 3300000, 4300000, 5600000, 7200000, 9200000, 12000000, 15000000, 19000000, 24000000, 30000000, 38000000, 48000000, 60000000, 75000000, 93000000, 116250000],
+  "max_level": 50,
+  "overflow": 200000000,
+  "classes": {
+    "healer": {"name": "治疗者 Healer", "icon": "WAND_OF_ATONEMENT", "perk": "heart_of_gold", "perk_name": "Heart of Gold"},
+    "mage": {"name": "法师 Mage", "icon": "HYPERION", "perk": "cold_efficiency", "perk_name": "Cold Efficiency"},
+    "berserk": {"name": "狂战士 Berserk", "icon": "DARK_CLAYMORE", "perk": "unbridled_rage", "perk_name": "Unbridled Rage"},
+    "archer": {"name": "弓箭手 Archer", "icon": "TERMINATOR", "perk": "toxophilite", "perk_name": "Toxophilite"},
+    "tank": {"name": "坦克 Tank", "icon": "ICE_SPRAY_WAND", "perk": "diamond_in_the_rough", "perk_name": "Diamond in the Rough"}
+  },
+  "rtca": {
+    "_说明": "按每把 S+ 计算。floors 是每把的基础职业经验；没有选的职业得到 passive 比例；其余加成直接相加。",
+    "target": 50,
+    "passive": 0.25,
+    "floors": {
+      "F7": 28000,
+      "M6": 100000,
+      "M7": 300000
+    },
+    "perk_per_level": 0.02,
+    "hecatomb": [0.0056, 0.0072, 0.0088, 0.0104, 0.012, 0.0136, 0.0152, 0.0168, 0.0184, 0.02],
+    "hecatomb_s_plus": 2,
+    "accessories": {
+      "SCARF_STUDIES": {"name": "Scarf's Studies", "bonus": 0.02},
+      "SCARF_THESIS": {"name": "Scarf's Thesis", "bonus": 0.04},
+      "SCARF_GRIMOIRE": {"name": "Scarf's Grimoire", "bonus": 0.06}
+    },
+    "cata": {
+      "_说明": "地牢经验：基础经验 × (0.95 + 戒指 + Hecatomb + Explorer + 次数 × (每次加成 + Hecatomb/50))，次数的上限每层不同，见 floors。市长有加成时，另外加市长的比例和次数 × 1%。和 adjectils 计算器（https://adjectils.com/dungeon.html）相同。floors 是 {楼层: [每场的基础经验, 次数上限]}，按 S+ 计算。daily 是每天前 5 场多得的比例（wiki 的 Catacombs），按加在基础经验上计算，没有核对过。",
+      "floors": {"入口": [55, 75], "F1": [110, 75], "F2": [220, 75], "F3": [560, 75], "F4": [1420, 75], "F5": [2400, 75], "F6": [4880, 50], "F7": [28000, 25], "M1": [15000, 25], "M2": [20000, 25], "M3": [35000, 25], "M4": [55000, 25], "M5": [70000, 25], "M6": [100000, 25], "M7": [300000, 25]},
+      "daily": 0.4,
+      "base": 0.95,
+      "ring": 0.1,
+      "runs_cap": 25,
+      "per_run": 0.022,
+      "per_run_ring": 0.024
+    },
+    "explorer": {
+      "name": "Catacombs Explorer",
+      "per_level": 0.01,
+      "rarity": "EPIC",
+      "keys": ["catacombs_explorer", "bonzo", "shard_bonzo", "e51"]
+    },
+    "graduate": {
+      "name": "Catacombs Graduate",
+      "per_level": 0.02,
+      "rarity": "EPIC",
+      "keys": ["catacombs_graduate", "scarf", "shard_scarf", "e54"]
+    }
+  }
+}

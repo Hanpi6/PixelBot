@@ -1,0 +1,21 @@
+{
+  "url": {
+    "description": "PixelBot 通用接口的地址",
+    "type": "string",
+    "default": "ws://127.0.0.1:8090",
+    "hint": "对应 PixelBot 的 BRIDGE_HOST 和 BRIDGE_PORT。不在同一台电脑时，请使用 SSH 隧道或带 TLS 的反向代理。"
+  },
+  "token": {
+    "description": "连接用的 Token",
+    "type": "string",
+    "default": "",
+    "secret": true,
+    "hint": "和 PixelBot 的 BRIDGE_TOKEN 相同。"
+  },
+  "quote": {
+    "description": "回复时引用原消息",
+    "type": "bool",
+    "default": true,
+    "hint": "平台不支持引用、导致回复失败时关闭。"
+  }
+}

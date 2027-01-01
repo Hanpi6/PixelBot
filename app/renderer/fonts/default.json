@@ -1,0 +1,9 @@
+{
+  "name": "默认（黑体 + 像素数字）",
+  "order": 1,
+  "roles": {
+    "text": {"cn": {"file": "CardSans-Regular.ttf"}},
+    "strong": {"cn": {"file": "CardSans-Bold.ttf"}},
+    "display": {"en": {"file": "CardPixel.ttf", "scale": 1.12}, "cn": {"file": "CardSans-Bold.ttf"}}
+  }
+}

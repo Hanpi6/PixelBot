@@ -1,0 +1,20 @@
+# systemd 服务文件模板（部署时替换实际路径/用户）
+
+# === Web 管理后台服务 ===
+# 保存到 /etc/systemd/system/qqbot-web.service
+
+[Unit]
+Description=QQBot Web Admin Service
+After=network.target
+
+[Service]
+Type=simple
+User=qqbot
+WorkingDirectory=/opt/qqbot
+ExecStart=/opt/qqbot/.venv/bin/python -m app.api
+Restart=always
+RestartSec=5
+Environment=PYTHONUNBUFFERED=1
+
+[Install]
+WantedBy=multi-user.target

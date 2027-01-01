@@ -1,0 +1,52 @@
+# .gitignore — 敏感信息、运行时产物、NeroNet 二进制均不入库
+# ===== 敏感配置（严禁提交） =====
+.env
+.env.*
+!.env.example
+*.local
+
+# ===== Python =====
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+build/
+dist/
+.venv/
+venv/
+env/
+.mypy_cache/
+.ruff_cache/
+.pytest_cache/
+.coverage
+htmlcov/
+
+# ===== 运行时数据 =====
+data/*.db
+data/icons/
+data/gamedata/
+data/neu/
+data/resourcepack/
+data/*.db-*
+data/*.sqlite*
+logs/
+*.log
+backups/
+*.bak
+
+# ===== NeroNet 二进制（专有，不进库） =====
+neronet/
+NeroNet*/
+*.tar.gz
+*.zip
+
+# ===== 编辑器 / 系统 =====
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# 调试截图
+*.png
+*.jpg
+!docs/images/*.png

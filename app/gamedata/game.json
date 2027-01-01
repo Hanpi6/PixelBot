@@ -1,0 +1,103 @@
+{
+  "_说明": "等级颜色、称号、加成名称和其他名称。",
+  "sb_level_xp": 100,
+  "storage": {
+    "_来源": "https://hypixelskyblock.minecraft.wiki 的 Storage、Ender Chest、Fairy Souls，2026-12-29。backpack_exchanges 是向 Tia 兑换到第几次会多解锁一个背包栏位（第一个默认解锁）",
+    "backpack_exchanges": [1, 2, 4, 6, 8, 10, 13, 16, 19, 22, 25, 28, 31, 34, 37, 40, 44],
+    "ender_page": 45, "ender_pages": 9
+  },
+  "level_colors": [
+    {"from": 0, "color": "gray"},
+    {"from": 40, "color": "white"},
+    {"from": 80, "color": "yellow"},
+    {"from": 120, "color": "green"},
+    {"from": 160, "color": "dark_green"},
+    {"from": 200, "color": "aqua"},
+    {"from": 240, "color": "dark_aqua"},
+    {"from": 280, "color": "blue"},
+    {"from": 320, "color": "light_purple"},
+    {"from": 360, "color": "dark_purple"},
+    {"from": 400, "color": "gold"},
+    {"from": 440, "color": "red"},
+    {"from": 480, "color": "dark_red"}
+  ],
+  "colors": {
+    "black": "#000000",
+    "dark_blue": "#0000AA",
+    "dark_green": "#00AA00",
+    "dark_aqua": "#00AAAA",
+    "dark_red": "#AA0000",
+    "dark_purple": "#AA00AA",
+    "gold": "#FFAA00",
+    "gray": "#AAAAAA",
+    "dark_gray": "#555555",
+    "blue": "#5555FF",
+    "green": "#55FF55",
+    "aqua": "#55FFFF",
+    "red": "#FF5555",
+    "light_purple": "#FF55FF",
+    "yellow": "#FFFF55",
+    "white": "#FFFFFF"
+  },
+  "ranks": {
+    "VIP": {"text": "VIP", "color": "green"},
+    "VIP_PLUS": {"text": "VIP", "plus": "+", "color": "green", "plus_color": "gold"},
+    "MVP": {"text": "MVP", "color": "aqua"},
+    "MVP_PLUS": {"text": "MVP", "plus": "+", "color": "aqua", "plus_color": "red"},
+    "SUPERSTAR": {"text": "MVP", "plus": "++", "color": "gold", "plus_color": "red"},
+    "YOUTUBER": {"text": "YOUTUBE", "color": "red", "text_color": "white"},
+    "GAME_MASTER": {"text": "ዞ", "color": "red", "text_color": "gold", "back": "dark_red"},
+    "ADMIN": {"text": "ዞ", "color": "red", "text_color": "gold", "back": "dark_red"},
+    "OWNER": {"text": "ዞ", "color": "red", "text_color": "gold", "back": "dark_red"},
+    "STAFF": {"text": "ዞ", "color": "red", "text_color": "gold", "back": "dark_red"},
+    "PIG+++": {"text": "PIG", "plus": "+++", "color": "light_purple", "plus_color": "aqua"}
+  },
+  "stats": {
+    "health": ["生命", "red"],
+    "health_regen": ["生命恢复", "red"],
+    "crit_damage": ["暴击伤害", "blue"],
+    "speed": ["速度", "white"],
+    "intelligence": ["智力", "aqua"],
+    "strength": ["力量", "red"],
+    "true_defense": ["真实防御", "white"],
+    "alchemy_wisdom": ["炼金智慧", "dark_aqua"],
+    "tracking": ["追踪", "light_purple"],
+    "rift_time": ["Rift 时间", "green"]
+  },
+  "modes": {"normal": "普通", "ironman": "铁人", "island": "孤岛", "bingo": "Bingo"},
+  "kuudra": {
+    "none": "基础",
+    "hot": "炽热",
+    "burning": "燃烧",
+    "fiery": "炼狱",
+    "infernal": "地狱"
+  },
+  "_reputation": "绯红岛声望的称号，出处 https://hypixelskyblock.minecraft.wiki/w/Factions",
+  "reputation": [[0, "中立"], [1000, "友善 Friendly"], [3000, "信任 Trusted"], [7000, "尊敬 Honored"], [12000, "英雄 Hero"]],
+  "museum_level_xp": 100,
+  "attribute_levels": {
+    "COMMON": [1, 3, 5, 6, 7, 8, 10, 14, 18, 24],
+    "UNCOMMON": [1, 2, 3, 4, 5, 6, 7, 8, 12, 16],
+    "RARE": [1, 2, 3, 3, 4, 4, 5, 6, 8, 12],
+    "EPIC": [1, 1, 2, 2, 3, 3, 4, 4, 5, 7],
+    "LEGENDARY": [1, 1, 1, 2, 2, 2, 3, 3, 4, 5]
+  },
+  "hotm_xp": [0, 3000, 9000, 25000, 60000, 100000, 150000, 210000, 290000, 400000],
+  "hotf_xp": [0, 3000, 9000, 25000, 60000, 100000, 150000, 200000],
+  "games": {
+    "SKYBLOCK": "SkyBlock", "BEDWARS": "Bed Wars", "SKYWARS": "SkyWars", "DUELS": "Duels", "ARCADE": "Arcade", "MURDER_MYSTERY": "Murder Mystery",
+    "BUILD_BATTLE": "Build Battle", "HOUSING": "Housing", "MAIN": "大厅", "LOBBY": "大厅", "TNTGAMES": "TNT Games", "UHC": "UHC", "WOOL_GAMES": "Wool Games", "PIT": "The Pit", "PROTOTYPE": "Prototype",
+    "REPLAY": "回放 Replay", "SMP": "SMP", "LEGACY": "经典游戏大厅 Classic Games", "MAIN_LOBBY": "主大厅 Main Lobby", "TOURNAMENT": "锦标赛大厅 Tournament Hall", "TOURNAMENT_LOBBY": "锦标赛大厅 Tournament Hall",
+    "LIMBO": "Limbo", "IDLE": "挂机 Idle", "QUEUE": "排队中 Queue"
+  },
+  "game_icons": {
+    "SKYBLOCK": "GRASS", "HOUSING": "DARK_OAK_DOOR_ITEM", "PROTOTYPE": "ANVIL", "SMP": "SAPLING", "REPLAY": "BOOK_AND_QUILL", "LEGACY": "CHEST", "MAIN": "COMPASS", "LOBBY": "COMPASS", "MAIN_LOBBY": "COMPASS",
+    "TOURNAMENT": "GOLD_BLOCK", "TOURNAMENT_LOBBY": "GOLD_BLOCK", "LIMBO": "ENDER_PORTAL_FRAME", "IDLE": "WATCH", "QUEUE": "HOPPER"
+  },
+  "game_places": ["LEGACY", "MAIN", "LOBBY", "MAIN_LOBBY", "TOURNAMENT", "TOURNAMENT_LOBBY", "LIMBO", "IDLE", "QUEUE", "REPLAY"],
+  "areas": {
+    "dynamic": "私人岛屿", "hub": "主岛", "dungeon_hub": "地牢大厅", "dungeon": "地牢", "garden": "花园", "farming_1": "农场岛屿", "foraging_1": "公园", "foraging_2": "Moonglade Marsh", "foraging_3": "Torrhus Canyon", "safari": "Critter Safari", "lotus_atoll": "Lotus Atoll",
+    "combat_1": "蜘蛛巢穴", "combat_3": "末地", "crimson_isle": "绯红岛", "kuudra": "Kuudra", "mining_1": "Golemforge", "mining_2": "深层洞穴", "mining_3": "矮人矿井",
+    "crystal_hollows": "水晶洞穴", "mineshaft": "冰川矿道", "fishing_1": "Backwater Bayou", "winter": "Jerry 工坊", "rift": "Rift", "dark_auction": "黑暗拍卖", "instanced": "副本"
+  }
+}

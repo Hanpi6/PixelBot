@@ -1,0 +1,202 @@
+{
+  "_说明": "/hyp 和各个小游戏指令（/bw、/sw 等）用到的 Hypixel 小游戏资料。字段是 /v2/player 里 stats.<root> 的名字，用 https://github.com/Hypixel-API-Reborn/hypixel-api-reborn（MIT）核对过；最初整理时参考过 https://github.com/Statsify/statsify ，只用了字段名和数字，没有复制代码。中文名是 Hypixel 游戏内的译名。",
+  "_写法": "字段可以写成 a.b（往里一层）、[a, b]（相加）、@名字（成就里的数字）。{m} 换成模式的写法。versus 是 [得, 失, 得的字段, 失的字段]。stats 是 [名称, 字段, 格式]，格式：streak 连胜（没有时是玩家关闭了显示），percent 两个字段相除，sec 秒，min 分钟，ms 毫秒。",
+  "languages": {
+    "ENGLISH": "英语", "CHINESE_SIMPLIFIED": "简体中文", "CHINESE_TRADITIONAL": "繁体中文", "JAPANESE": "日语", "KOREAN": "韩语", "GERMAN": "德语", "FRENCH": "法语", "SPANISH": "西班牙语",
+    "RUSSIAN": "俄语", "PORTUGUESE_BR": "葡萄牙语（巴西）", "PORTUGUESE_PT": "葡萄牙语", "POLISH": "波兰语", "DUTCH": "荷兰语", "ITALIAN": "意大利语", "TURKISH": "土耳其语", "UKRAINIAN": "乌克兰语",
+    "DANISH": "丹麦语", "SWEDISH": "瑞典语", "NORWEGIAN": "挪威语", "FINNISH": "芬兰语", "CZECH": "捷克语", "HUNGARIAN": "匈牙利语", "ROMANIAN": "罗马尼亚语", "GREEK": "希腊语", "PIRATE": "海盗语"
+  },
+  "_公会等级": "升到每一级要多少公会经验，最后一个数字之后每级都一样。出处：https://github.com/Plancke/hypixel-php（MIT）",
+  "guild_levels": [100000, 150000, 250000, 500000, 750000, 1000000, 1250000, 1500000, 2000000, 2500000, 2500000, 2500000, 2500000, 2500000, 3000000],
+  "levels": {
+    "bedwars": {"first": [500, 1000, 2000, 3500], "then": 5000, "every": 100, "start": 0},
+    "skywars": {"first": [0, 10, 25, 50, 75, 100, 250, 500, 750, 1000, 1250, 1500, 1750, 2000, 2500, 3000, 3500, 4000, 4500], "then": 5000, "start": 0},
+    "woolgames": {"first": [0, 1000, 2000, 3000, 4000], "later": [5000, 1000, 2000, 3000, 4000], "then": 5000, "every": 100, "start": 0}
+  },
+  "titles": {
+    "buildbattle": [[0, "Rookie"], [100, "Untrained"], [250, "Amateur"], [500, "Prospect"], [1000, "Apprentice"], [2000, "Experienced"], [3500, "Seasoned"], [5000, "Trained"], [7500, "Skilled"], [10000, "Talented"], [15000, "Professional"], [20000, "Artisan"], [30000, "Expert"], [50000, "Master"], [100000, "Legend"], [200000, "Grandmaster"], [300000, "Celestial"], [400000, "Divine"], [500000, "Ascended"]],
+    "uhc": [[0, "1 星"], [10, "2 星"], [60, "3 星"], [210, "4 星"], [460, "5 星"], [960, "6 星"], [1710, "7 星"], [2710, "8 星"], [5210, "9 星"], [10210, "10 星"], [13210, "11 星"], [16210, "12 星"], [19210, "13 星"], [22210, "14 星"], [25210, "15 星"]],
+    "speeduhc": [[0, "Hiker"], [50, "Jogger"], [300, "Runner"], [1050, "Sprinter"], [2550, "Turbo"], [5550, "Sanic"], [15550, "Hot Rod"], [30550, "Bolt"], [55550, "Zoom"], [85550, "God Speed"]],
+    "duels": [[0, "没有段位"], [100, "Rookie", 20], [200, "Iron", 60], [500, "Gold", 100], [1000, "Diamond", 200], [2000, "Master", 400], [4000, "Legend", 1200], [10000, "Grandmaster", 2000], [20000, "Godlike", 6000], [50000, "Celestial", 10000], [100000, "Divine", 20000], [200000, "Ascended", 20000]]
+  },
+  "pit": {
+    "level_xp": [15, 30, 50, 75, 125, 300, 600, 800, 900, 1000, 1200, 1500],
+    "prestige_pct": [100, 110, 120, 130, 140, 150, 175, 200, 250, 300, 400, 500, 600, 700, 800, 900, 1000, 1200, 1400, 1600, 1800, 2000, 2400, 2800, 3200, 3600, 4000, 4500, 5000, 7500, 10000, 10100, 10100, 10100, 10100, 10100, 20000, 30000, 40000, 50000, 75000, 100000, 125000, 150000, 175000, 200000, 300000, 500000, 1000000, 5000000, 10000000]
+  },
+  "games": [
+    {
+      "key": "bedwars", "name": "起床战争 Bed Wars", "aliases": ["bw", "bedwars", "起床", "起床战争"], "type": "BEDWARS", "root": "Bedwars", "icon": "FIREBALL",
+      "level": ["bedwars", "Experience"],
+      "versus": [["胜利", "失败", "wins_bedwars", "losses_bedwars"], ["最终击杀", "最终死亡", "final_kills_bedwars", "final_deaths_bedwars"], ["击杀", "死亡", "kills_bedwars", "deaths_bedwars"], ["拆床", "被拆床", "beds_broken_bedwars", "beds_lost_bedwars"]],
+      "stats": [["当前连胜", "winstreak", "streak"], ["游戏场数", "games_played_bedwars"], ["代币", "coins"], ["梦境之券", "slumber.tickets"]],
+      "groups": [["收集的资源", [["铁锭", "iron_resources_collected_bedwars"], ["金锭", "gold_resources_collected_bedwars"], ["钻石", "diamond_resources_collected_bedwars"], ["绿宝石", "emerald_resources_collected_bedwars"]]]],
+      "modes": {
+        "columns": [["胜", "{m}_wins_bedwars"], ["胜负比", "{m}_wins_bedwars", "{m}_losses_bedwars"], ["最终击杀", "{m}_final_kills_bedwars"], ["FKDR", "{m}_final_kills_bedwars", "{m}_final_deaths_bedwars"], ["拆床", "{m}_beds_broken_bedwars"], ["BBLR", "{m}_beds_broken_bedwars", "{m}_beds_lost_bedwars"]],
+        "rows": [["单人", "eight_one"], ["双人", "eight_two"], ["3v3v3v3", "four_three"], ["4v4v4v4", "four_four"], ["4v4", "two_four"], ["城池攻防", "castle"], ["疾速", ["eight_two_rush", "four_four_rush"]], ["超能力", ["eight_two_ultimate", "four_four_ultimate"]], ["幸运方块", ["eight_two_lucky", "four_four_lucky"]], ["枪械", ["eight_two_armed", "four_four_armed"]], ["无虚空", ["eight_two_voidless", "four_four_voidless"]], ["交换", ["eight_two_swap", "four_four_swap"]], ["地下世界", ["eight_two_underworld", "four_four_underworld"]], ["单方块", "eight_one_oneblock"]]
+      }
+    },
+    {
+      "key": "skywars", "name": "空岛战争 SkyWars", "aliases": ["sw", "skywars", "空岛战争"], "type": "SKYWARS", "root": "SkyWars", "icon": "EYE_OF_ENDER",
+      "level": ["skywars", "skywars_experience"],
+      "versus": [["胜利", "失败", "wins", "losses"], ["击杀", "死亡", "kills", "deaths"]],
+      "stats": [["当前连胜", "win_streak", "streak"], ["助攻", "assists"], ["游戏时间", "time_played", "sec"], ["硬币", "coins"], ["代币", "cosmetic_tokens"], ["灵魂", "souls"], ["头颅", "heads"], ["蛋白石", "opals"], ["蛋白石碎片", "shard"], ["酿造药水", "@skywars_tonic_taker"], ["打开箱子", "chests_opened"], ["扔出珍珠", "enderpearls_thrown"]],
+      "groups": [["弓箭", [["射出", "arrows_shot"], ["命中", "arrows_hit"], ["命中率", ["arrows_hit", "arrows_shot"], "percent"]]], ["击杀方式", [["近战", "melee_kills"], ["弓箭", "bow_kills"], ["推入虚空", "void_kills"]]]],
+      "modes": {
+        "columns": [["胜", "wins_{m}"], ["负", "losses_{m}"], ["胜负比", "wins_{m}", "losses_{m}"], ["击杀", "kills_{m}"], ["死亡", "deaths_{m}"], ["K/D", "kills_{m}", "deaths_{m}"]],
+        "rows": [["单人普通", "solo_normal"], ["单人疯狂", "solo_insane"], ["双人普通", "team_normal"], ["双人疯狂", "team_insane"], ["Mega", "mega"], ["Mini", "mini"], ["排位", "ranked"], ["实验室", "lab"]]
+      }
+    },
+    {
+      "key": "duels", "name": "决斗游戏 Duels", "aliases": ["duels", "duel", "决斗"], "type": "DUELS", "root": "Duels", "icon": "FISHING_ROD",
+      "title": ["duels", "wins", "胜场"],
+      "versus": [["胜利", "失败", "wins", "losses"], ["击杀", "死亡", "kills", "deaths"]],
+      "stats": [["当前连胜", "current_winstreak", "streak"], ["最高连胜", "best_overall_winstreak", "streak"], ["游戏场数", "rounds_played"], ["代币", "coins"], ["近战命中率", ["melee_hits", "melee_swings"], "percent"], ["弓箭命中率", ["bow_hits", "bow_shots"], "percent"], ["放置方块", "blocks_placed"], ["造成伤害", "damage_dealt"]],
+      "modes": {
+        "columns": [["胜", "{m}_wins"], ["负", "{m}_losses"], ["胜负比", "{m}_wins", "{m}_losses"], ["最高连胜", "best_winstreak_mode_{m}"]],
+        "rows": [["经典", ["classic_duel", "classic_doubles"]], ["弓箭", "bow_duel"], ["相扑", "sumo_duel"], ["拳击", "boxing_duel"], ["连击", "combo_duel"], ["NoDebuff", "potion_duel"], ["OP 单挑", "op_duel"], ["OP 双人", "op_doubles"], ["UHC 单挑", "uhc_duel"], ["UHC 双人", "uhc_doubles"], ["UHC 四人", "uhc_four"], ["UHC 死亡竞赛", "uhc_meetup"], ["战桥 单挑", "bridge_duel"], ["战桥 双人", "bridge_doubles"], ["战桥 三人", "bridge_threes"], ["战桥 四人", "bridge_four"], ["战桥 2v2v2v2", "bridge_2v2v2v2"], ["战桥 3v3v3v3", "bridge_3v3v3v3"], ["战桥 夺旗", "capture_threes"], ["空岛战争 单挑", "sw_duel"], ["空岛战争 双人", "sw_doubles"], ["起床战争", "bedwars_two_one_duels"], ["起床 疾速", "bedwars_two_one_duels_rush"], ["闪电饥饿", "blitz_duel"], ["超级战墙", ["mw_duel", "mw_doubles"]], ["掘一死战", "spleef_duel"], ["掘一死箭", "bowspleef_duel"], ["跑酷", "parkour_eight"], ["雷神之锤", "quake_duel"], ["竞技场", "duel_arena"]]
+      }
+    },
+    {
+      "key": "murdermystery", "name": "密室杀手 Murder Mystery", "aliases": ["mm", "murder", "密室杀手"], "type": "MURDER_MYSTERY", "root": "MurderMystery", "icon": "IRON_SWORD",
+      "versus": [["击杀", "死亡", "kills", "deaths"]],
+      "stats": [["胜利", "wins"], ["游戏场数", "games"], ["胜率", ["wins", "games"], "percent"], ["代币", "coins"], ["杀手胜利", "murderer_wins"], ["侦探胜利", "detective_wins"], ["当上英雄", "was_hero"], ["捡到金锭", "coins_pickedup"]],
+      "groups": [["击杀方式", [["杀手身份", "kills_as_murderer"], ["匕首", "knife_kills"], ["飞刀", "thrown_knife_kills"], ["弓箭", "bow_kills"], ["陷阱", "trap_kills"]]], ["最快胜利", [["侦探", "quickest_detective_win_time_seconds", "sec"], ["杀手", "quickest_murderer_win_time_seconds", "sec"]]]],
+      "modes": {"columns": [["胜", "wins_{m}"], ["场数", "games_{m}"], ["击杀", "kills_{m}"], ["死亡", "deaths_{m}"], ["K/D", "kills_{m}", "deaths_{m}"]], "rows": [["经典", "MURDER_CLASSIC"], ["双倍", "MURDER_DOUBLE_UP"], ["刺客", "MURDER_ASSASSINS"], ["感染", "MURDER_INFECTION"]]}
+    },
+    {
+      "key": "tntgames", "name": "掘战游戏 TNT Games", "aliases": ["tnt", "tntgames", "掘战"], "type": "TNTGAMES", "root": "TNTGames", "icon": "TNT",
+      "versus": [],
+      "stats": [["总胜利", "wins"], ["当前连胜", "winstreak", "streak"], ["代币", "coins"]],
+      "groups": [["TNT 快跑 TNT Run", [["胜", "wins_tntrun"], ["负", "deaths_tntrun"], ["最长存活", "record_tntrun", "sec"]]], ["PVP 快跑 PVP Run", [["胜", "wins_pvprun"], ["击杀", "kills_pvprun"], ["死亡", "deaths_pvprun"], ["最长存活", "record_pvprun", "sec"]]], ["烫手 TNT TNT Tag", [["胜", "wins_tntag"], ["击杀", "kills_tntag"], ["死亡", "deaths_tntag"], ["传递", "@tntgames_clinic"]]], ["掘一死箭 Bow Spleef", [["胜", "wins_bowspleef"], ["负", "deaths_bowspleef"], ["命中", "tags_bowspleef"]]], ["法师掘战 Wizards", [["胜", "wins_capture"], ["击杀", "kills_capture"], ["死亡", "deaths_capture"], ["助攻", "assists_capture"]]]]
+    },
+    {
+      "key": "arcade", "name": "街机游戏 Arcade", "aliases": ["arcade", "街机"], "type": "ARCADE", "root": "Arcade", "icon": "SLIME_BALL",
+      "versus": [],
+      "stats": [["总胜利", ["wins_dayone", "wins_oneinthequiver", "wins_dragonwars2", "wins_ender", "wins_farm_hunt", "wins_soccer", "sw_game_wins", "party_pooper_seeker_wins_hide_and_seek", "party_pooper_hider_wins_hide_and_seek", "prop_hunt_seeker_wins_hide_and_seek", "prop_hunt_hider_wins_hide_and_seek", "wins_hole_in_the_wall", "wins_simon_says", "wins_santa_says", "wins_mini_walls", "wins_party", "wins_party_2", "wins_party_3", "wins_draw_their_thing", "pixel_party.wins", "wins_throw_out", "wins_zombies", "disasters.stats.wins"]], ["硬币", "coins"]],
+      "groups": [
+        ["僵尸末日 Zombies", [["胜", "wins_zombies"], ["击杀", "zombie_kills_zombies"], ["最高回合", "best_round_zombies"], ["总回合", "total_rounds_survived_zombies"], ["倒地", "times_knocked_down_zombies"], ["救人", "players_revived_zombies"]]],
+        ["派对游戏 Party Games", [["胜", ["wins_party", "wins_party_2", "wins_party_3"]], ["小游戏胜", "round_wins_party"], ["星星", "total_stars_party"]]],
+        ["迷你战墙 Mini Walls", [["胜", "wins_mini_walls"], ["击杀", "kills_mini_walls"], ["最终击杀", "final_kills_mini_walls"], ["死亡", "deaths_mini_walls"], ["凋灵伤害", "wither_damage_mini_walls"], ["击杀凋灵", "wither_kills_mini_walls"]]],
+        ["躲猫猫 Hide and Seek", [["躲藏者胜", ["party_pooper_hider_wins_hide_and_seek", "prop_hunt_hider_wins_hide_and_seek"]], ["寻找者胜", ["party_pooper_seeker_wins_hide_and_seek", "prop_hunt_seeker_wins_hide_and_seek"]]]],
+        ["像素派对 Pixel Party", [["胜", "pixel_party.wins"], ["场数", "pixel_party.games_played"], ["完成回合", "pixel_party.rounds_completed"]]],
+        ["灾难 Disasters", [["胜", "disasters.stats.wins"], ["负", "disasters.stats.losses"], ["存活时间", "disasters.stats.time_survived", "sec"]]],
+        ["人体打印机 Hole in the Wall", [["胜", "wins_hole_in_the_wall"], ["通过墙数", "rounds_hole_in_the_wall"], ["决赛最高", "hitw_record_f"]]],
+        ["我说你做 Hypixel Says", [["胜", "wins_simon_says"], ["得分", "rounds_simon_says"], ["最高分", "top_score_simon_says"]]],
+        ["行尸走肉 Blocking Dead", [["胜", "wins_dayone"], ["击杀", "kills_dayone"], ["爆头", "headshots_dayone"]]],
+        ["赏金猎人 Bounty Hunters", [["胜", "wins_oneinthequiver"], ["击杀", "kills_oneinthequiver"], ["死亡", "deaths_oneinthequiver"]]],
+        ["龙之战 Dragon Wars", [["胜", "wins_dragonwars2"], ["击杀", "kills_dragonwars2"]]],
+        ["末影掘战 Ender Spleef", [["胜", "wins_ender"], ["破坏方块", "blocks_destroyed_ender"]]],
+        ["农场躲猫猫 Farm Hunt", [["胜", "wins_farm_hunt"], ["击杀", "kills_farm_hunt"]]],
+        ["足球 Football", [["胜", "wins_soccer"], ["进球", "goals_soccer"], ["踢球", "kicks_soccer"]]],
+        ["星际战争 Galaxy Wars", [["胜", "sw_game_wins"], ["击杀", "sw_kills"], ["死亡", "sw_deaths"]]],
+        ["像素画师 Pixel Painters", [["胜", "wins_draw_their_thing"]]],
+        ["乱棍之战 Throw Out", [["胜", "wins_throw_out"], ["击杀", "kills_throw_out"], ["死亡", "deaths_throw_out"]]],
+        ["抵御苦力怕 Creeper Attack", [["最高波数", "max_wave"]]]
+      ]
+    },
+    {
+      "key": "buildbattle", "name": "建筑大师 Build Battle", "aliases": ["bb", "buildbattle", "建筑"], "type": "BUILD_BATTLE", "root": "BuildBattle", "icon": "WORKBENCH",
+      "title": ["buildbattle", "score", "分"], "versus": [],
+      "stats": [["胜利", "wins"], ["游戏场数", "games_played"], ["总分", "score"], ["代币", "coins"], ["猜对", "correct_guesses"], ["投票", "total_votes"], ["超级投票", "super_votes"]],
+      "groups": [["各模式胜利", [["单人", "wins_solo_normal"], ["团队", "wins_teams_normal"], ["高手", "wins_solo_pro"], ["你画我猜", "wins_guess_the_build"], ["速建", "wins_speed_builders"], ["单人（1.14+）", "wins_solo_normal_latest"]]]]
+    },
+    {
+      "key": "uhc", "name": "极限生存冠军 UHC Champions", "aliases": ["uhc", "极限生存"], "type": "UHC", "root": "UHC", "icon": "GOLDEN_APPLE",
+      "title": ["uhc", "score", "分"],
+      "versus": [["击杀", "死亡", ["kills", "kills_solo"], ["deaths", "deaths_solo"]]],
+      "stats": [["胜利", ["wins", "wins_solo"]], ["总分", "score"], ["硬币", "coins"], ["吃下头颅", ["heads_eaten", "heads_eaten_solo"]], ["合成终极物品", ["ultimates_crafted", "ultimates_crafted_solo"]]],
+      "modes": {"columns": [["胜", "wins{m}"], ["击杀", "kills{m}"], ["死亡", "deaths{m}"], ["K/D", "kills{m}", "deaths{m}"]], "rows": [["组队", ""], ["单人", "_solo"], ["红蓝对抗", "_red_vs_blue"], ["无钻石", "_no_diamonds"], ["单人乱斗", "_solo_brawl"], ["双人乱斗", "_duo_brawl"], ["乱斗", "_brawl"]]}
+    },
+    {
+      "key": "pit", "name": "天坑乱斗 The Pit", "aliases": ["pit", "天坑"], "type": "PIT", "root": "Pit", "icon": "DIRT",
+      "level": ["pit", "profile.xp"],
+      "versus": [["击杀", "死亡", "pit_stats_ptl.kills", "pit_stats_ptl.deaths"]],
+      "stats": [["助攻", "pit_stats_ptl.assists"], ["最高连杀", "pit_stats_ptl.max_streak"], ["现有金币", "profile.cash"], ["累计金币", "pit_stats_ptl.cash_earned"], ["声望", "profile.renown"], ["完成合约", "pit_stats_ptl.contracts_completed"], ["游戏时间", "pit_stats_ptl.playtime_minutes", "min"], ["进入次数", "pit_stats_ptl.joins"], ["造成伤害", "pit_stats_ptl.damage_dealt"], ["受到伤害", "pit_stats_ptl.damage_received"], ["弓箭命中率", ["pit_stats_ptl.arrow_hits", "pit_stats_ptl.arrows_fired"], "percent"], ["放置方块", "pit_stats_ptl.blocks_placed"]]
+    },
+    {
+      "key": "megawalls", "name": "超级战墙 Mega Walls", "aliases": ["mw", "megawalls", "超级战墙"], "type": "WALLS3", "root": "Walls3", "icon": "SOUL_SAND",
+      "versus": [["胜利", "失败", "wins", "losses"], ["最终击杀", "最终死亡", "final_kills", ["final_deaths", "finalDeaths"]], ["击杀", "死亡", "kills", "deaths"]],
+      "stats": [["助攻", "assists"], ["最终助攻", "final_assists"], ["凋灵伤害", ["wither_damage", "witherDamage"]], ["击杀凋灵", "wither_kills"], ["游戏时间", "time_played", "min"], ["硬币", "coins"], ["神话恩惠", "mythic_favor"]],
+      "modes": {"columns": [["胜", "wins_{m}"], ["负", "losses_{m}"], ["胜负比", "wins_{m}", "losses_{m}"], ["最终击杀", "final_kills_{m}"], ["击杀", "kills_{m}"]], "rows": [["标准", "standard"], ["对决", "face_off"]]}
+    },
+    {
+      "key": "woolgames", "name": "羊毛游戏 Wool Games", "aliases": ["ww", "wool", "woolgames", "羊毛"], "type": "WOOL_GAMES", "root": "WoolGames", "icon": "WOOL",
+      "level": ["woolgames", "progression.experience"], "versus": [],
+      "stats": [["羊毛", "coins"], ["游戏时间", "playtime", "sec"]],
+      "groups": [
+        ["羊毛战争 Wool Wars", [["胜", "wool_wars.stats.wins"], ["场数", "wool_wars.stats.games_played"], ["击杀", "wool_wars.stats.kills"], ["死亡", "wool_wars.stats.deaths"], ["助攻", "wool_wars.stats.assists"], ["放置羊毛", "wool_wars.stats.wool_placed"], ["破坏方块", "wool_wars.stats.blocks_broken"], ["强化道具", "wool_wars.stats.powerups_gotten"]]],
+        ["绵羊战争 Sheep Wars", [["胜", "sheep_wars.stats.wins"], ["负", "sheep_wars.stats.losses"], ["击杀", "sheep_wars.stats.kills"], ["死亡", "sheep_wars.stats.deaths"], ["扔出绵羊", "sheep_wars.stats.sheep_thrown"], ["魔法羊毛", "sheep_wars.stats.magic_wool_hit"]]],
+        ["夺羊毛 Capture the Wool", [["胜", "capture_the_wool.stats.participated_wins"], ["负", "capture_the_wool.stats.participated_losses"], ["击杀", "capture_the_wool.stats.kills"], ["死亡", "capture_the_wool.stats.deaths"], ["夺得羊毛", "capture_the_wool.stats.wools_captured"], ["捡起羊毛", "capture_the_wool.stats.wools_stolen"]]]
+      ]
+    },
+    {
+      "key": "blitz", "name": "闪电饥饿游戏 Blitz SG", "aliases": ["bsg", "blitz", "闪电饥饿游戏"], "type": "SURVIVAL_GAMES", "root": "HungerGames", "icon": "BLAZE_POWDER",
+      "versus": [["击杀", "死亡", "kills", "deaths"]],
+      "stats": [["单人胜利", "wins_solo_normal"], ["组队胜利", "wins_teams_normal"], ["硬币", "coins"], ["打开箱子", "chests_opened"], ["造成伤害", "damage"], ["受到伤害", "damage_taken"], ["游戏时间", "time_played", "sec"]]
+    },
+    {
+      "key": "copsandcrims", "name": "警匪大战 Cops and Crims", "aliases": ["cvc", "cac", "警匪"], "type": "MCGO", "root": "MCGO", "icon": "FLINT_AND_STEEL",
+      "versus": [["击杀", "死亡", ["kills", "kills_deathmatch", "kills_gungame"], ["deaths", "deaths_deathmatch", "deaths_gungame"]]],
+      "stats": [["等级", "level"], ["总分", "score"], ["硬币", "coins"], ["回合胜利", "round_wins"], ["爆头", "headshot_kills"], ["刀杀", "knife_kills"], ["手雷击杀", "grenade_kills"], ["开枪", "shots_fired"], ["安装炸弹", "bombs_planted"], ["拆除炸弹", "bombs_defused"]],
+      "modes": {"columns": [["胜", "game_wins{m}"], ["击杀", "kills{m}"], ["死亡", "deaths{m}"], ["K/D", "kills{m}", "deaths{m}"], ["助攻", "assists{m}"]], "rows": [["爆破", ""], ["团队死斗", "_deathmatch"], ["枪战", "_gungame"]]}
+    },
+    {
+      "key": "smash", "name": "星碎英雄 Smash Heroes", "aliases": ["sh", "smash", "星碎"], "type": "SUPER_SMASH", "root": "SuperSmash", "icon": "NETHER_STAR",
+      "versus": [["胜利", "失败", "wins", "losses"], ["击杀", "死亡", "kills", "deaths"]],
+      "stats": [["等级", "smashLevel"], ["硬币", "coins"], ["当前连胜", "win_streak", "streak"], ["游戏场数", "games"]],
+      "modes": {"columns": [["胜", "wins_{m}"], ["负", "losses_{m}"], ["胜负比", "wins_{m}", "losses_{m}"], ["击杀", "kills_{m}"], ["K/D", "kills_{m}", "deaths_{m}"]], "rows": [["单人", "normal"], ["1v1", "one_v_one"], ["2v2", "2v2"], ["团队", "teams"], ["好友", "friends"]]}
+    },
+    {
+      "key": "speeduhc", "name": "速战极限 Speed UHC", "aliases": ["suhc", "speeduhc"], "type": "SPEED_UHC", "root": "SpeedUHC", "icon": "DIAMOND_PICKAXE",
+      "title": ["speeduhc", "score", "分"], "versus": [["胜利", "失败", "wins", "losses"], ["击杀", "死亡", "kills", "deaths"]],
+      "stats": [["当前连胜", "win_streak", "streak"], ["总分", "score"], ["硬币", "coins"], ["助攻", "assists"]],
+      "modes": {"columns": [["胜", "wins_{m}"], ["负", "losses_{m}"], ["胜负比", "wins_{m}", "losses_{m}"], ["击杀", "kills_{m}"], ["K/D", "kills_{m}", "deaths_{m}"]], "rows": [["单人", "solo"], ["组队", "team"]]}
+    },
+    {
+      "key": "warlords", "name": "战争领主 Warlords", "aliases": ["wl", "warlords", "战争领主"], "type": "BATTLEGROUND", "root": "Battleground", "icon": "DIAMOND_AXE",
+      "versus": [["击杀", "死亡", "kills", "deaths"]],
+      "stats": [["胜利", "wins"], ["助攻", "assists"], ["硬币", "coins"], ["当前连胜", "win_streak", "streak"], ["造成伤害", "damage"], ["治疗", "heal"], ["抵挡伤害", "damage_prevented"]],
+      "groups": [["各模式胜利", [["夺旗", "wins_capturetheflag"], ["抢点", "wins_domination"], ["团队死斗", "wins_teamdeathmatch"]]], ["各职业胜利", [["法师", "wins_mage"], ["战士", "wins_warrior"], ["圣骑士", "wins_paladin"], ["萨满", "wins_shaman"]]]]
+    },
+    {
+      "key": "quake", "name": "雷神之锤 Quakecraft", "aliases": ["quake", "雷神"], "type": "QUAKECRAFT", "root": "Quake", "icon": "FIREWORK",
+      "versus": [["击杀", "死亡", ["kills", "kills_teams"], ["deaths", "deaths_teams"]]],
+      "stats": [["胜利", ["wins", "wins_teams"]], ["爆头", ["headshots", "headshots_teams"]], ["连杀次数", ["killstreaks", "killstreaks_teams"]], ["最高连杀", "highest_killstreak"], ["开枪", ["shots_fired", "shots_fired_teams"]], ["硬币", "coins"]],
+      "modes": {"columns": [["胜", "wins{m}"], ["击杀", "kills{m}"], ["死亡", "deaths{m}"], ["K/D", "kills{m}", "deaths{m}"]], "rows": [["单人", ""], ["组队", "_teams"]]}
+    },
+    {
+      "key": "paintball", "name": "彩弹射击 Paintball", "aliases": ["pb", "paintball", "彩弹"], "type": "PAINTBALL", "root": "Paintball", "icon": "SNOW_BALL",
+      "versus": [["击杀", "死亡", "kills", "deaths"]],
+      "stats": [["胜利", "wins"], ["连杀次数", "killstreaks"], ["开枪", "shots_fired"], ["力场时间", "forcefieldTime", "sec"], ["硬币", "coins"]]
+    },
+    {
+      "key": "walls", "name": "战墙 The Walls", "aliases": ["walls", "战墙"], "type": "WALLS", "root": "Walls", "icon": "BRICK",
+      "versus": [["胜利", "失败", "wins", "losses"], ["击杀", "死亡", "kills", "deaths"]],
+      "stats": [["助攻", "assists"], ["硬币", "coins"]]
+    },
+    {
+      "key": "arena", "name": "竞技场 Arena Brawl", "aliases": ["ab", "arena", "竞技场"], "type": "ARENA", "root": "Arena", "icon": "BLAZE_ROD",
+      "versus": [["胜利", "失败", ["wins_1v1", "wins_2v2", "wins_4v4"], ["losses_1v1", "losses_2v2", "losses_4v4"]], ["击杀", "死亡", ["kills_1v1", "kills_2v2", "kills_4v4"], ["deaths_1v1", "deaths_2v2", "deaths_4v4"]]],
+      "stats": [["魔法箱", "magical_chest"], ["钥匙", "keys"], ["硬币", "coins"]],
+      "modes": {"columns": [["胜", "wins_{m}"], ["负", "losses_{m}"], ["胜负比", "wins_{m}", "losses_{m}"], ["击杀", "kills_{m}"], ["K/D", "kills_{m}", "deaths_{m}"]], "rows": [["1v1", "1v1"], ["2v2", "2v2"], ["4v4", "4v4"]]}
+    },
+    {
+      "key": "turbokart", "name": "方块赛车 Turbo Kart Racers", "aliases": ["tkr", "turbokart", "赛车"], "type": "GINGERBREAD", "root": "GingerBread", "icon": "MINECART",
+      "versus": [],
+      "stats": [["金奖杯", "gold_trophy"], ["银奖杯", "silver_trophy"], ["铜奖杯", "bronze_trophy"], ["完成圈数", "laps_completed"], ["捡到道具", "box_pickups"], ["捡到硬币", "coins_picked_up"], ["硬币", "coins"]]
+    },
+    {
+      "key": "vampirez", "name": "吸血鬼 VampireZ", "aliases": ["vz", "vampirez", "吸血鬼"], "type": "VAMPIREZ", "root": "VampireZ", "icon": "FERMENTED_SPIDER_EYE",
+      "versus": [["杀吸血鬼", "人类时死亡", "vampire_kills", "human_deaths"], ["杀人类", "吸血鬼时死亡", "human_kills", "vampire_deaths"]],
+      "stats": [["人类胜利", "human_wins"], ["吸血鬼胜利", "vampire_wins"], ["击杀僵尸", "zombie_kills"], ["硬币", "coins"]]
+    },
+    {
+      "key": "skyclash", "name": "空岛竞技 SkyClash", "aliases": ["skyclash"], "type": "SKYCLASH", "root": "SkyClash", "icon": "PAPER",
+      "versus": [["胜利", "失败", "wins", "losses"], ["击杀", "死亡", "kills", "deaths"]], "stats": [["助攻", "assists"], ["硬币", "coins"]]
+    },
+    {
+      "key": "crazywalls", "name": "疯狂战墙 Crazy Walls", "aliases": ["cw", "crazywalls"], "type": "TRUE_COMBAT", "root": "TrueCombat", "icon": "GOLD_AXE",
+      "versus": [["胜利", "失败", "wins", "losses"], ["击杀", "死亡", "kills", "deaths"]], "stats": [["硬币", "coins"]]
+    }
+  ]
+}

@@ -1,0 +1,55 @@
+{# 登录与注册共用；register 为真时显示注册表单 #}
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ '注册' if register else '登录' }} - SkyBlock 机器人</title>
+  <link rel="icon" type="image/svg+xml" href="{{ asset('favicon.svg') }}">
+  <link rel="stylesheet" href="{{ asset('admin/admin.css') }}">
+  {% include "_theme.html" %}
+</head>
+<body>
+  <main class="login">
+    <form id="form" data-url="/api/auth/{{ 'register' if register else 'login' }}">
+      <h1 class="brand"><i aria-hidden="true"></i>{{ '注册账号' if register else 'SkyBlock 机器人' }}</h1>
+      <label class="field"><span>用户名</span><input id="username" type="text" autocomplete="username" maxlength="32" required autofocus></label>
+      {% if register %}<small>3 到 32 位字母、数字、下划线、点或连字符。</small>{% endif %}
+      <label class="field"><span>密码</span><input id="password" type="password" autocomplete="{{ 'new-password' if register else 'current-password' }}" maxlength="72" {{ 'minlength=8' if register }} required></label>
+      {% if register %}
+      <label class="field"><span>再输入一次密码</span><input id="again" type="password" autocomplete="new-password" maxlength="72" required></label>
+      <label class="trap" aria-hidden="true">网站<input id="website" type="text" tabindex="-1" autocomplete="off"></label>
+      {% endif %}
+      <label class="row"><input id="show" type="checkbox">显示密码</label>
+      <p class="form-error" id="error" role="alert"></p>
+      <button type="submit" class="btn primary" id="submit">{{ '注册' if register else '登录' }}</button>
+      {% if register %}
+      <small>为了防止滥用和排查问题，网站会记录你的 IP、设备和操作，{{ access_days }} 天后自动删除访问记录。密码经过加密保存，没有人能看到。</small>
+      <p>已经有账号？<a href="/login">登录</a></p>
+      {% elif can_register %}
+      <p>还没有账号？<a href="/register">注册</a></p>
+      {% endif %}
+      {% if has_public %}<p><a href="/">先看看使用说明</a></p>{% endif %}
+    </form>
+  </main>
+  <script nonce="{{ csp_nonce() }}">
+    const $ = id => document.getElementById(id), form = $('form'), again = $('again');
+    $('show').addEventListener('change', e => { for (const i of [$('password'), again]) if (i) i.type = e.target.checked ? 'text' : 'password'; });
+    form.addEventListener('submit', async e => {
+      e.preventDefault();
+      $('error').textContent = '';
+      if (again && again.value !== $('password').value) { $('error').textContent = '两次输入的密码不一致'; again.focus(); return; }
+      $('submit').disabled = true;
+      const body = { username: $('username').value.trim(), password: $('password').value };
+      if ($('website')) body.website = $('website').value;
+      try {
+        const resp = await fetch(form.dataset.url, { method: 'POST', credentials: 'same-origin', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+        const data = await resp.json().catch(() => ({}));
+        if (resp.ok) { location.href = data.home; return; }
+        $('error').textContent = typeof data.detail === 'string' ? data.detail : '请检查填写的内容';
+      } catch { $('error').textContent = '连接不上网站，请检查网络后重试'; }
+      $('submit').disabled = false;
+    });
+  </script>
+</body>
+</html>
