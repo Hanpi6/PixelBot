@@ -48,7 +48,7 @@ PixelBot（暂定名）是一个正在开发中的查询 Minecraft、Hypixel和S
 <table style="width:527px" data-header="false" data-header-col="true">
 <colgroup><col width="123"><col width="404"></colgroup>
 <tbody>
-<tr style="height:41px"><th scope="row">服务器</th><td>阿里云ECS 2 vCPU（Intel Xeon Platinum）1 核 2 线程</td></tr>
+<tr style="height:41px"><th scope="row">服务器</th><td>阿里云ECS 2 vCPU（Intel Xeon Platinum）1 核 2 线程 2GB RAM</td></tr>
 <tr><th scope="row">操作系统</th><td>Debian 13.8</td></tr>
 <tr><th scope="row">Python版本</th><td>3.13.5</td></tr>
 <tr><th scope="row">QQ版本</th><td>Linux QQ 3.2.36-55539</td></tr>
